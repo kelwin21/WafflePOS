@@ -1,0 +1,93 @@
+<Window x:Class="ArcangelPos.UI.SetupWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="Configuración Inicial — Arcangel POS"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Width="760" Height="820">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="30">
+            <materialDesign:Card Padding="30" HorizontalAlignment="Stretch" VerticalAlignment="Top">
+                <StackPanel>
+                    <TextBlock Text="CONFIGURACIÓN INICIAL DEL SISTEMA" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,6"/>
+                    <TextBlock Text="Complete los datos de su tienda y de la base de datos. La contraseña del usuario admin será: Ymirkel.21"
+                               TextWrapping="Wrap" Opacity="0.7" TextAlignment="Center" Margin="0,0,0,20"/>
+
+                    <TextBlock Text="DATOS DE LA TIENDA" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,8" Opacity="0.7"/>
+                    <TextBox x:Name="TxtBusinessName" materialDesign:HintAssist.Hint="Nombre del Negocio / Tienda *"
+                             Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,0,0,10"/>
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="TxtNit" materialDesign:HintAssist.Hint="NIT / RUC"
+                                 Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,0,5,0"/>
+                        <TextBox Grid.Column="1" x:Name="TxtPhones" materialDesign:HintAssist.Hint="Teléfonos"
+                                 Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="5,0,0,0"/>
+                    </Grid>
+                    <TextBox x:Name="TxtAddress" materialDesign:HintAssist.Hint="Dirección"
+                             Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,0,0,14"/>
+
+                    <!-- Logo / Icono -->
+                    <TextBlock Text="LOGO / ICONO DE LA TIENDA" FontSize="14" FontWeight="SemiBold" Margin="0,6,0,8" Opacity="0.7"/>
+                    <Grid Margin="0,0,0,18">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Width="120" Height="120" BorderBrush="#DDD" BorderThickness="1" CornerRadius="8" Margin="0,0,16,0" Background="#FAFAFA">
+                            <Image x:Name="ImgPreview" Stretch="Uniform" Width="110" Height="110" Margin="5"/>
+                        </Border>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Text="Seleccione una imagen (JPG/PNG). Se convertirá automáticamente a formato .ico y se usará como icono del sistema."
+                                       TextWrapping="Wrap" Opacity="0.7" Margin="0,0,0,8"/>
+                            <Button x:Name="BtnSelectImage" Content="🖼 SELECCIONAR IMAGEN" Click="BtnSelectImage_Click"
+                                    Style="{StaticResource MaterialDesignOutlinedButton}" HorizontalAlignment="Left" Margin="0,0,0,4"/>
+                            <TextBlock x:Name="LblImagePath" Opacity="0.5" FontSize="11" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <Separator Margin="0,4,0,14"/>
+
+                    <TextBlock Text="BASE DE DATOS" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,8" Opacity="0.7"/>
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="120"/>
+                            <ColumnDefinition Width="120"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="TxtDbIp" materialDesign:HintAssist.Hint="Servidor (IP) *"
+                                 Style="{StaticResource MaterialDesignFloatingHintTextBox}" Text="127.0.0.1" Margin="0,0,5,0"/>
+                        <TextBox Grid.Column="1" x:Name="TxtDbPort" materialDesign:HintAssist.Hint="Puerto *"
+                                 Style="{StaticResource MaterialDesignFloatingHintTextBox}" Text="3306" Margin="0,0,5,0"/>
+                        <TextBox Grid.Column="2" x:Name="TxtDbName" materialDesign:HintAssist.Hint="Nombre de la BD *"
+                                 Style="{StaticResource MaterialDesignFloatingHintTextBox}" Text="arcangelv2"/>
+                    </Grid>
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="TxtDbUser" materialDesign:HintAssist.Hint="Usuario MySQL *"
+                                 Style="{StaticResource MaterialDesignFloatingHintTextBox}" Text="root" Margin="0,0,5,0"/>
+                        <PasswordBox x:Name="TxtDbPassword" materialDesign:HintAssist.Hint="Contraseña MySQL"
+                                     Style="{StaticResource MaterialDesignFloatingHintPasswordBox}" Margin="5,0,0,0"/>
+                    </Grid>
+                    <TextBlock x:Name="LblDbStatus" TextWrapping="Wrap" Margin="0,4,0,10" Foreground="#666"/>
+
+                    <Button x:Name="BtnTestDb" Content="🔌 PROBAR CONEXIÓN" Click="BtnTestDb_Click"
+                            Style="{StaticResource MaterialDesignOutlinedButton}" HorizontalAlignment="Left" Margin="0,0,0,18"/>
+
+                    <Separator Margin="0,4,0,18"/>
+
+                    <Button x:Name="BtnFinish" Content="✔ GUARDAR Y CONFIGURAR SISTEMA" Click="BtnFinish_Click"
+                            Style="{StaticResource MaterialDesignRaisedButton}" FontSize="15" Padding="20,10" HorizontalAlignment="Center"/>
+
+                    <TextBlock x:Name="LblStatus" TextWrapping="Wrap" Margin="0,14,0,0" Foreground="#388E3C" TextAlignment="Center"/>
+                </StackPanel>
+            </materialDesign:Card>
+        </Grid>
+    </ScrollViewer>
+</Window>

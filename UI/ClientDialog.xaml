@@ -1,0 +1,24 @@
+<Window x:Class="ArcangelPos.UI.ClientDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="Registrar Nuevo Cliente" Height="400" Width="400"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        Background="{DynamicResource MaterialDesignPaper}"
+        TextElement.Foreground="{DynamicResource MaterialDesignBody}">
+    <Grid Margin="20">
+        <StackPanel>
+            <TextBlock Text="NUEVO CLIENTE" FontSize="20" FontWeight="Bold" Margin="0,0,0,20"/>
+            
+            <TextBox x:Name="DocBox" materialDesign:HintAssist.Hint="Documento" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,10"/>
+            <TextBox x:Name="NameBox" materialDesign:HintAssist.Hint="Nombre completo" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,10"/>
+            <TextBox x:Name="PhoneBox" materialDesign:HintAssist.Hint="Teléfono" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,10"/>
+            <TextBox x:Name="EmailBox" materialDesign:HintAssist.Hint="Correo (Opcional)" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,10"/>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,30,0,0">
+                <Button Content="CANCELAR" Style="{StaticResource MaterialDesignFlatButton}" IsCancel="True" Margin="0,0,10,0"/>
+                <Button Content="GUARDAR" Style="{StaticResource MaterialDesignRaisedButton}" Click="Save_Click"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>

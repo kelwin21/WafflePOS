@@ -1,0 +1,57 @@
+<UserControl x:Class="ArcangelPos.UI.PaymentMethodsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <materialDesign:Card Padding="15" Margin="0,0,0,15">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Medios de Pago" FontSize="20" FontWeight="Bold" VerticalAlignment="Center"/>
+                <Button Content="Actualizar" Margin="20,0,0,0" Click="Refresh_Click"/>
+            </StackPanel>
+        </materialDesign:Card>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="300"/>
+            </Grid.ColumnDefinitions>
+
+            <materialDesign:Card Margin="0,0,10,0" Padding="10">
+                <DataGrid x:Name="DGPayments" AutoGenerateColumns="False" IsReadOnly="True" SelectionChanged="DGPayments_SelectionChanged">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Nombre" Binding="{Binding Nombre}" Width="*"/>
+                        <DataGridTextColumn Header="Comisión (%)" Binding="{Binding ComisionPorcentaje, StringFormat={}{0:0.##}%}" Width="110" FontWeight="Bold"/>
+                        <DataGridTemplateColumn Header="Estado" Width="100">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <ToggleButton Style="{StaticResource MaterialDesignSwitchToggleButton}" 
+                                                  IsChecked="{Binding Status, Converter={StaticResource IntToBoolConverter}}"
+                                                  Click="StatusToggle_Click" Tag="{Binding}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </materialDesign:Card>
+
+            <materialDesign:Card Grid.Column="1" Padding="15">
+                <StackPanel>
+                    <TextBlock Text="Crear / Editar" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,15"/>
+                    <TextBox x:Name="TxtNombre" materialDesign:HintAssist.Hint="Nombre (e.g. Datáfono / Tarjeta)" Style="{StaticResource MaterialDesignOutlinedTextBox}" Margin="0,0,0,15"/>
+                    <TextBox x:Name="TxtComision" materialDesign:HintAssist.Hint="Comisión Recargo % (ej. 5.0)" Style="{StaticResource MaterialDesignOutlinedTextBox}" Margin="0,0,0,20"/>
+                    <Button Content="Guardar" Click="Save_Click" Margin="0,0,0,10"/>
+                    <Button Content="Limpiar" Style="{StaticResource MaterialDesignOutlinedButton}" Click="Clear_Click"/>
+                </StackPanel>
+            </materialDesign:Card>
+        </Grid>
+    </Grid>
+</UserControl>

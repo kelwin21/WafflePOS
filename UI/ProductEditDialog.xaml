@@ -1,0 +1,34 @@
+<Window x:Class="ArcangelPos.UI.ProductEditDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="Editar Producto" Height="400" Width="450"
+        WindowStartupLocation="CenterOwner" Background="{DynamicResource MaterialDesignPaper}">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="EDITAR DETALLES DEL PRODUCTO" FontSize="18" FontWeight="Bold" Margin="0,0,0,20" HorizontalAlignment="Center"/>
+
+        <StackPanel Grid.Row="1">
+            <TextBox x:Name="NameBox" materialDesign:HintAssist.Hint="Nombre del Producto" 
+                     Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,0,0,15"/>
+            
+            <TextBox x:Name="PriceBox" materialDesign:HintAssist.Hint="Precio de Venta" 
+                     Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,0,0,15"/>
+
+            <TextBox x:Name="StockBox" materialDesign:HintAssist.Hint="Stock Actual" 
+                     Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,0,0,15" IsReadOnly="True" Opacity="0.7"/>
+
+            <TextBlock Text="* El stock se ajusta directamente en la tabla principal" FontSize="10" Foreground="Gray" Margin="0,-10,0,15"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="CANCELAR" Style="{StaticResource MaterialDesignFlatButton}" IsCancel="True" Margin="0,0,10,0"/>
+            <Button Content="GUARDAR CAMBIOS" Style="{StaticResource MaterialDesignRaisedButton}" Click="Save_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

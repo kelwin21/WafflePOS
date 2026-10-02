@@ -1,0 +1,226 @@
+<UserControl x:Class="ArcangelPos.UI.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             mc:Ignorable="d" 
+             d:DesignHeight="800" d:DesignWidth="850">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="20">
+            <materialDesign:Card Padding="30" Width="600" HorizontalAlignment="Center" VerticalAlignment="Top">
+                <StackPanel>
+                    <TextBlock Text="CONFIGURACIÓN DEL SISTEMA" FontSize="18" FontWeight="Bold" Margin="0,0,0,20"/>
+                    
+                    <TextBlock Text="ATAJOS DE TECLADO" FontSize="14" FontWeight="SemiBold" Margin="0,10,0,10" Opacity="0.7"/>
+                    <Grid Margin="0,0,0,20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="F1: Ventas" Margin="0,2"/>
+                            <TextBlock Text="F2: Apartados" Margin="0,2"/>
+                            <TextBlock Text="F3: Inventario" Margin="0,2"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="F4: Clientes" Margin="0,2"/>
+                            <TextBlock Text="F5: Reportes" Margin="0,2"/>
+                        </StackPanel>
+                    </Grid>
+                    
+                    <Separator Margin="0,10"/>
+                    
+                    <TextBox x:Name="PrinterNameBox" materialDesign:HintAssist.Hint="Nombre de la Impresora" 
+                              Style="{StaticResource MaterialDesignFloatingHintTextBox}"
+                              Text="POS-58" Margin="0,10"/>
+
+                    <ComboBox x:Name="PrinterWidthBox" materialDesign:HintAssist.Hint="Ancho de Papel" 
+                              Style="{StaticResource MaterialDesignFloatingHintComboBox}" Margin="0,10">
+                        <ComboBoxItem Content="58mm" Tag="58"/>
+                        <ComboBoxItem Content="80mm" Tag="80"/>
+                    </ComboBox>
+                    
+                    <TextBox x:Name="DbIpBox" materialDesign:HintAssist.Hint="IP Servidor Base de Datos" 
+                              Style="{StaticResource MaterialDesignFloatingHintTextBox}"
+                              Text="127.0.0.1" Margin="0,10"/>
+
+                    <TextBox x:Name="TxtBusinessName" materialDesign:HintAssist.Hint="Nombre del Negocio" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,0,0,20"/>
+                    
+                    <StackPanel x:Name="AdminSecuritySection">
+                        <TextBlock Text="Seguridad Administrativa" FontWeight="Bold" Margin="0,10,0,10"/>
+                        <PasswordBox x:Name="TxtAdminPass" materialDesign:HintAssist.Hint="Contraseña Administrativa (Solo Maestro)" Style="{StaticResource MaterialDesignFloatingHintPasswordBox}" Margin="0,0,0,10"/>
+                    </StackPanel>
+
+                    <TextBlock Text="Seguridad de Operaciones" FontWeight="Bold" Margin="0,10,0,10"/>
+                    <PasswordBox x:Name="TxtVoucherPass" materialDesign:HintAssist.Hint="Contraseña para Vales / Devoluciones" Style="{StaticResource MaterialDesignFloatingHintPasswordBox}" Margin="0,0,0,20"/>
+
+                    <Separator Margin="0,10"/>
+                    
+                    <TextBlock Text="Regla Global de Comisiones" FontWeight="Bold" Margin="0,10,0,10"/>
+                    <ComboBox x:Name="CboTipoComision" materialDesign:HintAssist.Hint="Condición de Venta" Style="{StaticResource MaterialDesignFloatingHintComboBox}" Margin="0,0,0,10">
+                        <ComboBoxItem Content="Por Venta"/>
+                        <ComboBoxItem Content="Por Cantidad de Productos"/>
+                    </ComboBox>
+                    
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="TxtMinimoCantidad" materialDesign:HintAssist.Hint="Cantidad Mínima requerida" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,0,5,0"/>
+                        <TextBox Grid.Column="1" x:Name="TxtMinimoValor" materialDesign:HintAssist.Hint="Valor Mínimo requerido ($)" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="5,0,0,0"/>
+                    </Grid>
+                    
+                    <Grid Margin="0,0,0,20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="TxtValorComision" materialDesign:HintAssist.Hint="Bono / Monto de Comisión" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,0,10,0"/>
+                        <ToggleButton Grid.Column="1" x:Name="TogEsPorcentaje" Content="Es Porcentaje (%)" Style="{StaticResource MaterialDesignSwitchToggleButton}" ToolTip="Si está activado, asume que el valor es un % en lugar de un monto ($)" VerticalAlignment="Bottom" Margin="0,0,0,5"/>
+                    </Grid>
+
+                    <TextBlock Text="Cierre de Caja" FontWeight="Bold" Margin="0,15,0,10"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <TextBlock Text="Límite impresiones (Vendedores):" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <ComboBox x:Name="CierreLimitCombo" Width="150" SelectionChanged="CierreLimitCombo_SelectionChanged">
+                            <ComboBoxItem Content="Sin límite" Tag="-1"/>
+                            <ComboBoxItem Content="1 vez" Tag="1"/>
+                            <ComboBoxItem Content="2 veces" Tag="2"/>
+                            <ComboBoxItem Content="3 veces" Tag="3"/>
+                            <ComboBoxItem Content="5 veces" Tag="5"/>
+                        </ComboBox>
+                    </StackPanel>
+
+                    <TextBlock Text="Inventario" FontWeight="Bold" Margin="0,15,0,10"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
+                        <ToggleButton x:Name="TogAllowNegativeStock" Style="{StaticResource MaterialDesignSwitchToggleButton}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <TextBlock Text="Permitir ventas sin stock" VerticalAlignment="Center" Opacity="0.8"/>
+                    </StackPanel>
+
+                    <TextBlock Text="Sistema Windows" FontWeight="Bold" Margin="0,15,0,10"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
+                        <ToggleButton x:Name="TogAutoStartWithWindows" Style="{StaticResource MaterialDesignSwitchToggleButton}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <TextBlock Text="Iniciar Arcangel POS automáticamente al encender Windows" VerticalAlignment="Center" Opacity="0.8"/>
+                    </StackPanel>
+
+                    <Separator Margin="0,10"/>
+
+                    <!-- EMAIL / NOTIFICACIONES -->
+                    <TextBlock Text="Notificaciones por Email" FontWeight="Bold" Margin="0,15,0,10"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <ToggleButton x:Name="TogEmailEnabled" Style="{StaticResource MaterialDesignSwitchToggleButton}" VerticalAlignment="Center" Margin="0,0,10,0" Checked="TogEmailEnabled_Changed" Unchecked="TogEmailEnabled_Changed"/>
+                        <TextBlock Text="Enviar correo al hacer Cierre de Caja" VerticalAlignment="Center" Opacity="0.8"/>
+                    </StackPanel>
+
+                    <StackPanel x:Name="EmailConfigPanel">
+                        <TextBlock Text="Notificar por correo (al mismo destinatario del corte Z):" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,6" Opacity="0.8"/>
+                        <Grid Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <ToggleButton x:Name="TogEmailOnSale" Style="{StaticResource MaterialDesignSwitchToggleButton}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <TextBlock Text="Ventas" VerticalAlignment="Center" Opacity="0.85"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                                    <ToggleButton x:Name="TogEmailOnApartado" Style="{StaticResource MaterialDesignSwitchToggleButton}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <TextBlock Text="Apartados" VerticalAlignment="Center" Opacity="0.85"/>
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1">
+                                <StackPanel Orientation="Horizontal">
+                                    <ToggleButton x:Name="TogEmailOnVale" Style="{StaticResource MaterialDesignSwitchToggleButton}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <TextBlock Text="Vales" VerticalAlignment="Center" Opacity="0.85"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                                    <ToggleButton x:Name="TogEmailOnReturn" Style="{StaticResource MaterialDesignSwitchToggleButton}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <TextBlock Text="Devoluciones" VerticalAlignment="Center" Opacity="0.85"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Grid>
+
+                        <TextBox x:Name="TxtEmailTo" materialDesign:HintAssist.Hint="Email de Destino (recibe los reportes)"
+                                 Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,0,0,10"/>
+
+                        <TextBox x:Name="TxtEmailFrom" materialDesign:HintAssist.Hint="Email Remitente (tu cuenta Gmail o Brevo)"
+                                 Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,0,0,10"/>
+
+                        <PasswordBox x:Name="TxtEmailPassword" materialDesign:HintAssist.Hint="Contraseña / App Password SMTP"
+                                     Style="{StaticResource MaterialDesignFloatingHintPasswordBox}" Margin="0,0,0,10"/>
+
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="120"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="TxtSmtpHost" materialDesign:HintAssist.Hint="Servidor SMTP"
+                                     Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,0,8,0"/>
+                            <TextBox Grid.Column="1" x:Name="TxtSmtpPort" materialDesign:HintAssist.Hint="Puerto"
+                                     Style="{StaticResource MaterialDesignFloatingHintTextBox}"/>
+                        </Grid>
+
+                        <TextBlock Opacity="0.6" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,10">
+                            <Run Text="💡 Gmail: smtp.gmail.com:587 (requiere App Password). "/>
+                            <Run Text="Brevo: smtp-relay.brevo.com:587 (Login = email, Pass = API Key SMTP)."/>
+                        </TextBlock>
+
+                        <Button x:Name="BtnTestEmail" Content="📧 PROBAR EMAIL" Click="BtnTestEmail_Click"
+                                Style="{StaticResource MaterialDesignOutlinedButton}"
+                                HorizontalAlignment="Left" Margin="0,0,0,10"/>
+                    </StackPanel>
+
+                    <Separator Margin="0,10"/>
+
+                    <!-- BACKUP DE BASE DE DATOS -->
+                    <TextBlock Text="Respaldo de Base de Datos" FontWeight="Bold" Margin="0,15,0,10"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <ToggleButton x:Name="TogBackupEnabled" Style="{StaticResource MaterialDesignSwitchToggleButton}" VerticalAlignment="Center" Margin="0,0,10,0" Checked="TogBackupEnabled_Changed" Unchecked="TogBackupEnabled_Changed"/>
+                        <TextBlock Text="Activar respaldo automático" VerticalAlignment="Center" Opacity="0.8"/>
+                    </StackPanel>
+
+                    <StackPanel x:Name="BackupConfigPanel">
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="Frecuencia" Opacity="0.7" Margin="0,0,0,4"/>
+                                <ComboBox x:Name="CboBackupFrequency" materialDesign:HintAssist.Hint="Frecuencia"
+                                          Style="{StaticResource MaterialDesignFloatingHintComboBox}" Margin="0,0,8,0" SelectionChanged="CboBackupFrequency_SelectionChanged">
+                                    <ComboBoxItem Content="Diario" Tag="daily"/>
+                                    <ComboBoxItem Content="Semanal (domingos)" Tag="weekly"/>
+                                    <ComboBoxItem Content="Cada N días" Tag="ndays"/>
+                                </ComboBox>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="Hora (HH:mm)" Opacity="0.7" Margin="0,0,0,4"/>
+                                <TextBox x:Name="TxtBackupTime" materialDesign:HintAssist.Hint="Hora del respaldo"
+                                         Style="{StaticResource MaterialDesignFloatingHintTextBox}" Text="03:00" Margin="8,0,0,0"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <StackPanel x:Name="BackupDaysPanel" Orientation="Horizontal" Margin="0,0,0,10" Visibility="Collapsed">
+                            <TextBlock Text="Cada cuántos días:" VerticalAlignment="Center" Margin="0,0,10,0" Opacity="0.8"/>
+                            <TextBox x:Name="TxtBackupDays" Width="80" Text="7" VerticalContentAlignment="Center"/>
+                        </StackPanel>
+
+                        <TextBlock x:Name="LblLastBackup" Opacity="0.6" FontSize="12" Margin="0,0,0,10" TextWrapping="Wrap"/>
+
+                        <Button x:Name="BtnBackupNow" Content="💾 HACER RESPALDO AHORA" Click="BtnBackupNow_Click"
+                                Style="{StaticResource MaterialDesignOutlinedButton}"
+                                HorizontalAlignment="Left" Margin="0,0,0,6"/>
+                        <TextBlock x:Name="LblBackupResult" Opacity="0.7" FontSize="12" Margin="0,0,0,10" TextWrapping="Wrap"/>
+                    </StackPanel>
+
+                    <Button Content="GUARDAR CONFIGURACIÓN" Click="BtnSave_Click" HorizontalAlignment="Right" Margin="0,20,0,0"/>
+
+                </StackPanel>
+            </materialDesign:Card>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

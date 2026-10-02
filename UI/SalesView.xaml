@@ -1,0 +1,323 @@
+<UserControl x:Class="ArcangelPos.UI.SalesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:local="clr-namespace:ArcangelPos.UI"
+             mc:Ignorable="d" 
+             d:DesignHeight="700" d:DesignWidth="1100">
+    <TabControl x:Name="SalesTabs" SelectionChanged="TabControl_SelectionChanged">
+        <TabItem Header="NUEVA VENTA">
+            <Grid Margin="15">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="350"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/> <!-- Header -->
+                    <RowDefinition Height="*"/>    <!-- Main Content -->
+                    <RowDefinition Height="Auto"/> <!-- Footer -->
+                </Grid.RowDefinitions>
+
+                <!-- Search Header -->
+                <materialDesign:Card Grid.Column="0" Padding="15" Margin="0,0,0,15">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="20"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel>
+                            <TextBlock Text="PRODUCTO" FontSize="11" Opacity="0.6" FontWeight="Bold"/>
+                            <ComboBox x:Name="ProductComboBox" IsEditable="True" Margin="0,5,0,0"
+                                      IsTextSearchEnabled="False"
+                                      Style="{StaticResource MaterialDesignFloatingHintComboBox}"
+                                      materialDesign:HintAssist.Hint="Escriba para buscar..."
+                                      KeyUp="ProductComboBox_KeyUp" SelectionChanged="ProductComboBox_SelectionChanged"
+                                      DropDownClosed="ProductComboBox_DropDownClosed"
+                                      DisplayMemberPath="Name"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="CLIENTE" FontSize="11" Opacity="0.6" FontWeight="Bold"/>
+                            <ComboBox x:Name="ClientComboBox" IsEditable="True" Margin="0,5,0,0"
+                                      IsTextSearchEnabled="False"
+                                      Style="{StaticResource MaterialDesignFloatingHintComboBox}"
+                                      materialDesign:HintAssist.Hint="Documento o Nombre"
+                                      KeyUp="ClientComboBox_KeyUp" SelectionChanged="ClientComboBox_SelectionChanged"/>
+                        </StackPanel>
+
+                        <Button Grid.Column="3" Style="{StaticResource MaterialDesignIconButton}" 
+                                Margin="10,15,0,0" Click="AddClient_Click" ToolTip="Nuevo Cliente">
+                            <materialDesign:PackIcon Kind="AccountPlus" />
+                        </Button>
+                        <StackPanel x:Name="ReservationInfoPanel" Grid.Column="4" Margin="20,0,0,0" Visibility="Collapsed" VerticalAlignment="Center">
+                            <TextBlock Text="APARTADO ACTIVO" FontSize="10" FontWeight="Bold" Foreground="DarkRed" HorizontalAlignment="Center"/>
+                            <TextBlock x:Name="ReservationDaysText" Text="Quedan 0 días" FontSize="14" FontWeight="Bold" Foreground="Red"/>
+                        </StackPanel>
+                    </Grid>
+                </materialDesign:Card>
+
+                <!-- Product List -->
+                <materialDesign:Card Grid.Row="1" Padding="0" VerticalAlignment="Stretch">
+                    <DataGrid x:Name="SalesGrid" CanUserAddRows="False" AutoGenerateColumns="False" 
+                              SelectionUnit="FullRow" BorderThickness="0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="PRODUCTO" Binding="{Binding ProductName}" Width="*" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="CANT" Binding="{Binding Cantidad, UpdateSourceTrigger=PropertyChanged}" Width="70"/>
+                            <DataGridTextColumn Header="PRECIO UNIT" Binding="{Binding Precio, UpdateSourceTrigger=PropertyChanged}" Width="120" Foreground="{DynamicResource PrimaryHueMidBrush}"/>
+                            <DataGridTextColumn Header="SUBTOTAL" Binding="{Binding Subtotal, StringFormat={}$ {0:N0}}" Width="120" IsReadOnly="True" FontWeight="Bold"/>
+                            <DataGridTemplateColumn Width="60">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Style="{StaticResource MaterialDesignIconButton}" Click="RemoveItem_Click" Foreground="Red" Width="30" Height="30">
+                                            <materialDesign:PackIcon Kind="Delete" Width="16" Height="16"/>
+                                        </Button>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </materialDesign:Card>
+
+                <!-- Right Sidebar: Payments & Discounts -->
+                <materialDesign:Card Grid.Column="1" Grid.Row="0" Grid.RowSpan="3" Margin="15,0,0,0" VerticalAlignment="Stretch">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <Grid Margin="15">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/> <!-- Title -->
+                            <RowDefinition Height="Auto"/> <!-- Discounts -->
+                            <RowDefinition Height="Auto"/> <!-- Vendedor -->
+                            <RowDefinition Height="Auto"/> <!-- Payment Methods -->
+                            <RowDefinition Height="*"/>    <!-- Payments List -->
+                            <RowDefinition Height="Auto"/> <!-- Totals -->
+                            <RowDefinition Height="Auto"/> <!-- Observations -->
+                            <RowDefinition Height="Auto"/> <!-- Total To Pay Display -->
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Text="PAGOS Y DESCUENTOS" FontWeight="Bold" Margin="0,0,0,15" HorizontalAlignment="Center"/>
+
+                        <!-- Discounts -->
+                        <StackPanel Grid.Row="1" Margin="0,0,0,15">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBox x:Name="DiscPercentBox" materialDesign:HintAssist.Hint="Desc %" Margin="0,0,5,0"
+                                         Style="{StaticResource MaterialDesignFloatingHintTextBox}" TextChanged="Calculation_Changed"/>
+                                <TextBox x:Name="DiscAmountBox" Grid.Column="1" materialDesign:HintAssist.Hint="Desc $" Margin="5,0,0,0"
+                                         Style="{StaticResource MaterialDesignFloatingHintTextBox}" TextChanged="Calculation_Changed"/>
+                            </Grid>
+                        </StackPanel>
+
+                        <!-- Seller Selection -->
+                        <StackPanel Grid.Row="2" Margin="0,0,0,15">
+                            <TextBlock Text="Vendedor" FontSize="12" Opacity="0.7" Margin="0,0,0,5"/>
+                            <ComboBox x:Name="VendedorComboBox" materialDesign:HintAssist.Hint="Seleccione Vendedor" DisplayMemberPath="Nombre"/>
+                        </StackPanel>
+
+                        <!-- Payment Methods Area -->
+                        <StackPanel Grid.Row="3" Margin="0,0,0,15">
+                            <TextBlock Text="Medios de Pago" FontSize="12" Opacity="0.7" Margin="0,0,0,10"/>
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                
+                                <ComboBox x:Name="MeansComboBox" materialDesign:HintAssist.Hint="Método" DisplayMemberPath="Nombre" Margin="0,0,0,10" Grid.ColumnSpan="2"/>
+                                
+                                <TextBox Grid.Row="1" x:Name="PaymentAmountBox" materialDesign:HintAssist.Hint="Monto a pagar" 
+                                         FontSize="16" FontWeight="Bold" Margin="0,0,10,0"
+                                         Style="{StaticResource MaterialDesignFloatingHintTextBox}"
+                                         KeyDown="PaymentAmountBox_KeyDown"/>
+                                
+                                <Button Grid.Row="1" Grid.Column="1" Style="{StaticResource MaterialDesignRaisedButton}" 
+                                        Content="AGREGAR" Click="AddPayment_Click" Height="40"/>
+                            </Grid>
+                        </StackPanel>
+
+                        <ListBox Grid.Row="4" x:Name="PaymentsListBox" Margin="0,5,0,0" MinHeight="100" MaxHeight="200" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource MaterialDesignDivider}">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Width="280">
+                                        <TextBlock Text="{Binding MeanPaymentName}" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                                        <TextBlock Text="{Binding Amount, StringFormat={}$ {0:N0}}" HorizontalAlignment="Right" Margin="0,0,40,0" VerticalAlignment="Center" FontWeight="Bold"/>
+                                        <Button Style="{StaticResource MaterialDesignIconButton}" Width="30" Height="30" HorizontalAlignment="Right" Click="RemovePayment_Click" Foreground="Red">
+                                            <materialDesign:PackIcon Kind="Delete" Width="16" Height="16"/>
+                                        </Button>
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+
+                        <!-- Totals -->
+                        <StackPanel Grid.Row="5" Margin="0,15,0,0">
+                            <Separator Margin="0,0,0,10"/>
+                            <Grid Margin="0,2">
+                                <TextBlock Text="SUBTOTAL" Opacity="0.6"/>
+                                <TextBlock x:Name="SubtotalText" Text="$ 0" HorizontalAlignment="Right"/>
+                            </Grid>
+                            <Grid Margin="0,2">
+                                <TextBlock Text="DESCUENTO" Foreground="Red" Opacity="0.8"/>
+                                <TextBlock x:Name="DiscountText" Text="-$ 0" HorizontalAlignment="Right" Foreground="Red"/>
+                            </Grid>
+                            <Grid Margin="0,2">
+                                <TextBlock Text="PAGADO" Opacity="0.6"/>
+                                <TextBlock x:Name="PaidText" Text="$ 0" HorizontalAlignment="Right"/>
+                            </Grid>
+                            <Grid Margin="0,15">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock x:Name="PendingLabel" Text="POR PAGAR" FontSize="13" VerticalAlignment="Center" Opacity="0.7"/>
+                                <TextBlock x:Name="PendingText" Grid.Column="1" Text="$ 0" HorizontalAlignment="Right" FontSize="20" FontWeight="Bold" Foreground="Red"/>
+                            </Grid>
+                        </StackPanel>
+
+                        <!-- Observations -->
+                        <StackPanel Grid.Row="6" Margin="0,5,0,10">
+                            <TextBox x:Name="ObservacionesBox" materialDesign:HintAssist.Hint="Observaciones" 
+                                     AcceptsReturn="True" Height="50" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                                     Style="{StaticResource MaterialDesignOutlinedTextBox}"/>
+                        </StackPanel>
+
+                        <!-- Total display before action -->
+                        <StackPanel Grid.Row="7" Margin="0,0,0,10">
+                            <TextBlock Text="TOTAL A PAGAR (FACTURA)" HorizontalAlignment="Center" FontSize="12" Opacity="0.6"/>
+                            <TextBlock x:Name="TotalText" Text="$ 0" HorizontalAlignment="Center" FontSize="32" FontWeight="Bold" Foreground="{DynamicResource PrimaryHueMidBrush}"/>
+                            
+                            <!-- Surcharge / Datáfono info -->
+                            <Border x:Name="SurchargeBorder" Visibility="Collapsed" Background="#FFF8E1" BorderBrush="#FFA000" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,10,0,0">
+                                <StackPanel>
+                                    <TextBlock Text="COBRAR AL CLIENTE (DATÁFONO / RECARGO)" HorizontalAlignment="Center" FontSize="11" FontWeight="Bold" Foreground="#D84315"/>
+                                    <TextBlock x:Name="ClientTotalText" Text="$ 0" HorizontalAlignment="Center" FontSize="26" FontWeight="Bold" Foreground="#D84315"/>
+                                    <TextBlock x:Name="SurchargeDetailText" Text="Incluye comisión de medio de pago" HorizontalAlignment="Center" FontSize="11" Foreground="#5D4037"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                    </ScrollViewer>
+                </materialDesign:Card>
+
+                <materialDesign:Card Grid.Row="2" Grid.Column="0" Margin="0,15,0,0" Padding="10">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <UniformGrid Columns="3">
+                            <Button x:Name="BtnFinish" Content="PROCESAR VENTA" Height="50" Margin="5,0" Click="ProcessSale_Click"
+                                    Style="{StaticResource MaterialDesignRaisedButton}"/>
+                            <Button x:Name="BtnHold" Content="GUARDAR EN ESPERA" Height="50" Margin="5,0" Click="BtnHold_Click"
+                                    Style="{StaticResource MaterialDesignOutlinedButton}"/>
+                            <Button x:Name="BtnReserve" Content="APARTAR PRODUCTOS" Height="50" Margin="5,0" Click="ProcessReserve_Click"
+                                    Style="{StaticResource MaterialDesignOutlinedButton}" IsEnabled="False"/>
+                        </UniformGrid>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0">
+                            <TextBlock Text="DÍAS" FontSize="10" HorizontalAlignment="Center"/>
+                            <TextBox x:Name="ReservationDaysBox" Text="30" Width="40" HorizontalContentAlignment="Center"
+                                     materialDesign:HintAssist.Hint="Días" PreviewTextInput="NumberValidationTextBox"/>
+                        </StackPanel>
+                    </Grid>
+                </materialDesign:Card>
+            </Grid>
+        </TabItem>
+        <TabItem Header="HISTORIAL DE VENTAS">
+            <Grid Margin="15">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="200"/>
+                </Grid.RowDefinitions>
+                
+                <!-- Filter Header -->
+                <materialDesign:Card Padding="15" Margin="0,0,0,15">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="HISTORIAL DE VENTAS" FontSize="18" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,30,0"/>
+                        <DatePicker x:Name="DateFrom" materialDesign:HintAssist.Hint="Desde" Width="150" Margin="0,0,10,0" Style="{StaticResource MaterialDesignFloatingHintDatePicker}"/>
+                        <DatePicker x:Name="DateTo" materialDesign:HintAssist.Hint="Hasta" Width="150" Margin="0,0,10,0" Style="{StaticResource MaterialDesignFloatingHintDatePicker}"/>
+                        <Button Content="FILTRAR" Click="BtnFilter_Click" Style="{StaticResource MaterialDesignRaisedButton}"/>
+                    </StackPanel>
+                </materialDesign:Card>
+                
+                <!-- Main Sales Grid -->
+                <materialDesign:Card Grid.Row="1" Padding="0">
+                    <DataGrid x:Name="HistoryGrid" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+                              SelectionChanged="HistoryGrid_SelectionChanged" SelectionMode="Single" SelectionUnit="FullRow">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="60"/>
+                            <DataGridTextColumn Header="FECHA" Binding="{Binding CreatedAt, StringFormat=dd/MM/yyyy HH:mm}" Width="150"/>
+                            <DataGridTextColumn Header="CLIENTE" Binding="{Binding ClientName}" Width="*"/>
+                            <DataGridTextColumn Header="TOTAL" Binding="{Binding PrecioTotal, StringFormat={}$ {0:N0}}" Width="120" FontWeight="Bold"/>
+                            <DataGridTextColumn Header="OBSERVACIONES" Binding="{Binding Observaciones}" Width="*"/>
+                            <DataGridTemplateColumn Width="250">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button Content="RE-IMPRIMIR" Click="BtnReprint_Click" Style="{StaticResource MaterialDesignFlatButton}"/>
+                                            <Button Content="DEVOLUCIÓN" Click="BtnReturn_Click" Style="{StaticResource MaterialDesignFlatButton}" Foreground="Red"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </materialDesign:Card>
+
+                <!-- Details Panel -->
+                <materialDesign:Card Grid.Row="2" Margin="0,15,0,0" Padding="15">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="300"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <!-- Products List -->
+                        <StackPanel>
+                            <TextBlock Text="DETALLE DE PRODUCTOS" FontWeight="Bold" Margin="0,0,0,10" Opacity="0.7"/>
+                            <DataGrid x:Name="HistoryDetailsGrid" AutoGenerateColumns="False" CanUserAddRows="False" Height="120" IsReadOnly="True">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="PRODUCTO" Binding="{Binding ProductName}" Width="*"/>
+                                    <DataGridTextColumn Header="CANT" Binding="{Binding Cantidad}" Width="80"/>
+                                    <DataGridTextColumn Header="PRECIO" Binding="{Binding Precio, StringFormat={}$ {0:N0}}" Width="120"/>
+                                    <DataGridTextColumn Header="SUBTOTAL" Binding="{Binding Subtotal, StringFormat={}$ {0:N0}}" Width="120"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </StackPanel>
+
+                        <!-- Payments Breakdown -->
+                        <StackPanel Grid.Column="1" Margin="20,0,0,0">
+                            <TextBlock Text="DESGLOSE DE PAGO" FontWeight="Bold" Margin="0,0,0,10" Opacity="0.7" HorizontalAlignment="Center"/>
+                            <ItemsControl x:Name="HistoryPaymentsList">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Margin="0,2">
+                                            <TextBlock Text="{Binding MeanPaymentName}" HorizontalAlignment="Left" FontSize="13"/>
+                                            <TextBlock Text="{Binding Amount, StringFormat={}$ {0:N0}}" HorizontalAlignment="Right" FontSize="13" FontWeight="Bold"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <Separator Margin="0,10"/>
+                            <Grid>
+                                <TextBlock Text="TOTAL PAGADO" FontWeight="Bold" Opacity="0.6"/>
+                                <TextBlock x:Name="HistoryTotalPaidText" Text="$ 0" HorizontalAlignment="Right" FontWeight="Bold" FontSize="16"/>
+                            </Grid>
+                        </StackPanel>
+                    </Grid>
+                </materialDesign:Card>
+            </Grid>
+        </TabItem>
+    </TabControl>
+</UserControl>

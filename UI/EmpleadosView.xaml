@@ -1,0 +1,84 @@
+<UserControl x:Class="ArcangelPos.UI.EmpleadosView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             mc:Ignorable="d" 
+             d:DesignHeight="650" d:DesignWidth="900">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <materialDesign:Card Padding="15" Margin="0,0,0,20">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="GESTIÓN DE EMPLEADOS" FontSize="20" FontWeight="Bold" VerticalAlignment="Center"/>
+                <Button x:Name="BtnRefresh" Content="↻ Actualizar" Margin="30,0,0,0"
+                        Style="{StaticResource MaterialDesignOutlinedButton}"
+                        Click="BtnRefresh_Click"/>
+            </StackPanel>
+        </materialDesign:Card>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="310"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Employee List -->
+            <materialDesign:Card Padding="10" Margin="0,0,10,0">
+                <DataGrid x:Name="EmpleadosGrid" AutoGenerateColumns="False" IsReadOnly="False"
+                          CanUserAddRows="False" SelectionMode="Single"
+                          SelectionChanged="EmpleadosGrid_SelectionChanged"
+                          BorderThickness="0">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50" IsReadOnly="True"/>
+                        <DataGridTextColumn Header="Nombre" Binding="{Binding Nombre}" Width="*" IsReadOnly="True"/>
+                        <DataGridTextColumn Header="Estado" Binding="{Binding EstadoTexto}" Width="80" IsReadOnly="True"/>
+                        <DataGridTemplateColumn Header="Acciones" Width="200">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" Margin="2">
+                                        <Button Content="Editar" Tag="{Binding}" Height="28" Padding="8,2"
+                                                Style="{StaticResource MaterialDesignOutlinedButton}" FontSize="11" Margin="2"
+                                                Click="BtnEdit_Click"/>
+                                        <Button Tag="{Binding}" Height="28" Padding="8,2"
+                                                Content="{Binding ToggleTexto}" FontSize="11" Margin="2"
+                                                Style="{StaticResource MaterialDesignFlatButton}"
+                                                Click="BtnToggleStatus_Click"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </materialDesign:Card>
+
+            <!-- Edit/Add Panel -->
+            <materialDesign:Card Grid.Column="1" Padding="20" VerticalAlignment="Top">
+                <StackPanel>
+                    <TextBlock x:Name="FormTitle" Text="Nuevo Empleado" FontSize="16" FontWeight="Bold" Margin="0,0,0,20"/>
+
+                    <TextBox x:Name="NombreBox" 
+                             materialDesign:HintAssist.Hint="Nombre completo"
+                             Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                             Margin="0,0,0,15"/>
+
+                    <CheckBox x:Name="ActivoCheck" Content="Empleado Activo" IsChecked="True" Margin="0,0,0,20"/>
+
+                    <Button x:Name="BtnSave" Content="GUARDAR"
+                            Style="{StaticResource MaterialDesignRaisedButton}"
+                            HorizontalAlignment="Stretch"
+                            Click="BtnSave_Click"/>
+                    <Button Content="LIMPIAR" Margin="0,8,0,0"
+                            Style="{StaticResource MaterialDesignOutlinedButton}"
+                            HorizontalAlignment="Stretch"
+                            Click="BtnClear_Click"/>
+                </StackPanel>
+            </materialDesign:Card>
+        </Grid>
+    </Grid>
+</UserControl>

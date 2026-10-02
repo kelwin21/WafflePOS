@@ -1,0 +1,191 @@
+<UserControl x:Class="ArcangelPos.UI.BonosView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:local="clr-namespace:ArcangelPos.UI"
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="900">
+    <UserControl.Resources>
+        <local:StatusToEnabledConverter x:Key="StatusToEnabledConverter"/>
+    </UserControl.Resources>
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Gestión de Bonos" FontSize="24" FontWeight="Bold" Margin="0,0,0,20"/>
+
+        <materialDesign:Card Grid.Row="1" Padding="20" Margin="0,0,0,15">
+            <StackPanel>
+                <TextBlock Text="GENERACIÓN MASIVA DE BONOS" FontWeight="Bold" FontSize="12" Opacity="0.7" Margin="0,0,0,15"/>
+                <WrapPanel VerticalAlignment="Center">
+                    <StackPanel Margin="0,0,15,0" Width="100">
+                        <TextBlock Text="Cantidad (N)" FontSize="11" Opacity="0.6" Margin="0,0,0,5"/>
+                        <TextBox x:Name="TxtCantidad" Text="1" PreviewTextInput="NumberValidationTextBox"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,15,0" Width="130">
+                        <TextBlock Text="Tipo de Bono" FontSize="11" Opacity="0.6" Margin="0,0,0,5"/>
+                        <ComboBox x:Name="CboTipo" SelectedIndex="0">
+                            <ComboBoxItem Content="PORCENTAJE"/>
+                            <ComboBoxItem Content="MONETARIO"/>
+                        </ComboBox>
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,15,0" Width="100">
+                        <TextBlock x:Name="LblValor" Text="Valor ($ / %)" FontSize="11" Opacity="0.6" Margin="0,0,0,5"/>
+                        <TextBox x:Name="TxtValor" Text="0" PreviewTextInput="NumberValidationTextBox"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,15,0" Width="140">
+                        <TextBlock Text="Fecha Inicio" FontSize="11" Opacity="0.6" Margin="0,0,0,5"/>
+                        <DatePicker x:Name="DpFechaInicio"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,15,0" Width="140">
+                        <TextBlock Text="Fecha Fin" FontSize="11" Opacity="0.6" Margin="0,0,0,5"/>
+                        <DatePicker x:Name="DpFechaFin"/>
+                    </StackPanel>
+
+                    <Button x:Name="BtnGenerate" Content="Generar Bonos" Click="BtnGenerate_Click" VerticalAlignment="Bottom" Height="40" Margin="0,5,0,0"/>
+                </WrapPanel>
+            </StackPanel>
+        </materialDesign:Card>
+
+        <!-- Filters & DataGrid Area -->
+        <Grid Grid.Row="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Filter Toolbar -->
+            <materialDesign:Card Padding="15" Margin="0,0,0,10">
+                <WrapPanel VerticalAlignment="Center">
+                    <TextBox x:Name="TxtSearchCode" Width="160" Margin="0,0,15,0"
+                             materialDesign:HintAssist.Hint="Buscar por Código"
+                             Style="{StaticResource MaterialDesignFloatingHintTextBox}"
+                             KeyUp="TxtSearchCode_KeyUp"/>
+
+                    <ComboBox x:Name="CboStatusFilter" Width="140" Margin="0,0,15,0"
+                              materialDesign:HintAssist.Hint="Estado"
+                              Style="{StaticResource MaterialDesignFloatingHintComboBox}"
+                              SelectionChanged="FilterChanged">
+                        <ComboBoxItem Content="TODOS" IsSelected="True"/>
+                        <ComboBoxItem Content="VIGENTE"/>
+                        <ComboBoxItem Content="USADO"/>
+                        <ComboBoxItem Content="VENCIDO"/>
+                        <ComboBoxItem Content="ANULADO"/>
+                    </ComboBox>
+
+                    <DatePicker x:Name="DpFilterFrom" Width="140" Margin="0,0,15,0"
+                                materialDesign:HintAssist.Hint="Creado Desde"
+                                Style="{StaticResource MaterialDesignFloatingHintDatePicker}"
+                                SelectedDateChanged="FilterChanged"/>
+
+                    <DatePicker x:Name="DpFilterTo" Width="140" Margin="0,0,15,0"
+                                materialDesign:HintAssist.Hint="Creado Hasta"
+                                Style="{StaticResource MaterialDesignFloatingHintDatePicker}"
+                                SelectedDateChanged="FilterChanged"/>
+
+                    <Button Content="FILTRAR" Click="BtnFilter_Click" Style="{StaticResource MaterialDesignRaisedButton}" Margin="0,5,10,0"/>
+                    <Button Content="LIMPIAR" Click="BtnClearFilter_Click" Style="{StaticResource MaterialDesignOutlinedButton}" Margin="0,5,0,0"/>
+                </WrapPanel>
+            </materialDesign:Card>
+
+            <!-- DataGrid -->
+            <DataGrid Grid.Row="1" x:Name="DataGridBonos" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="CÓDIGO" Binding="{Binding Codigo}" Width="120" FontWeight="Bold"/>
+                    <DataGridTextColumn Header="TIPO" Binding="{Binding Tipo}" Width="110"/>
+                    <DataGridTextColumn Header="VALOR" Binding="{Binding Valor}" Width="100"/>
+                    <DataGridTextColumn Header="VIGENTE DESDE" Binding="{Binding FechaInicio, StringFormat=dd/MM/yyyy HH:mm}" Width="140"/>
+                    <DataGridTextColumn Header="VIGENTE HASTA" Binding="{Binding FechaFin, StringFormat=dd/MM/yyyy HH:mm}" Width="140"/>
+                    <DataGridTextColumn Header="ESTADO" Binding="{Binding ComputedStatus}" Width="100">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ComputedStatus}" Value="ACTIVO">
+                                        <Setter Property="Foreground" Value="Green"/>
+                                        <Setter Property="FontWeight" Value="Bold"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding ComputedStatus}" Value="VIGENTE">
+                                        <Setter Property="Foreground" Value="Green"/>
+                                        <Setter Property="FontWeight" Value="Bold"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding ComputedStatus}" Value="USADO">
+                                        <Setter Property="Foreground" Value="Gray"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding ComputedStatus}" Value="VENCIDO">
+                                        <Setter Property="Foreground" Value="OrangeRed"/>
+                                        <Setter Property="FontWeight" Value="Bold"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding ComputedStatus}" Value="ANULADO">
+                                        <Setter Property="Foreground" Value="Red"/>
+                                        <Setter Property="FontWeight" Value="Bold"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="VENTA REF" Binding="{Binding IdSaleUsed}" Width="80"/>
+                    <DataGridTextColumn Header="CREADO EL" Binding="{Binding CreatedAt, StringFormat=dd/MM/yyyy HH:mm}" Width="140"/>
+                    <DataGridTemplateColumn Width="180">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal">
+                                    <Button Content="Imprimir" Style="{StaticResource MaterialDesignFlatButton}" Click="BtnPrint_Click"/>
+                                    <Button Content="Anular" Style="{StaticResource MaterialDesignFlatButton}" Foreground="Red" Click="BtnCancel_Click" IsEnabled="{Binding Status, Converter={StaticResource StatusToEnabledConverter}}"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <!-- Pagination Bar -->
+            <Border Grid.Row="2" Background="#F5F5F5" Padding="15,10" Margin="0,10,0,0" BorderBrush="#E0E0E0" BorderThickness="1" CornerRadius="4">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="Registros por página: " VerticalAlignment="Center" Opacity="0.7"/>
+                        <ComboBox x:Name="CboPageSize" Width="70" SelectionChanged="CboPageSize_SelectionChanged" Margin="5,0,0,0">
+                            <ComboBoxItem Content="25" IsSelected="True"/>
+                            <ComboBoxItem Content="50"/>
+                            <ComboBoxItem Content="100"/>
+                            <ComboBoxItem Content="250"/>
+                        </ComboBox>
+                    </StackPanel>
+
+                    <TextBlock x:Name="TxtPaginationInfo" Grid.Column="1" Text="Mostrando 0 de 0 bonos" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="Bold" Opacity="0.8"/>
+
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button x:Name="BtnFirstPage" Style="{StaticResource MaterialDesignIconButton}" Click="BtnFirstPage_Click" ToolTip="Primera página">
+                            <materialDesign:PackIcon Kind="PageFirst"/>
+                        </Button>
+                        <Button x:Name="BtnPrevPage" Style="{StaticResource MaterialDesignIconButton}" Click="BtnPrevPage_Click" ToolTip="Página anterior">
+                            <materialDesign:PackIcon Kind="ChevronLeft"/>
+                        </Button>
+                        <TextBlock x:Name="TxtCurrentPage" Text="1 / 1" VerticalAlignment="Center" Margin="10,0" FontWeight="Bold"/>
+                        <Button x:Name="BtnNextPage" Style="{StaticResource MaterialDesignIconButton}" Click="BtnNextPage_Click" ToolTip="Página siguiente">
+                            <materialDesign:PackIcon Kind="ChevronRight"/>
+                        </Button>
+                        <Button x:Name="BtnLastPage" Style="{StaticResource MaterialDesignIconButton}" Click="BtnLastPage_Click" ToolTip="Última página">
+                            <materialDesign:PackIcon Kind="PageLast"/>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

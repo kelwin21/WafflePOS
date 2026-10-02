@@ -1,0 +1,52 @@
+<Window x:Class="ArcangelPos.UI.CashOpeningDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Apertura de Caja" Height="300" Width="400"
+        WindowStartupLocation="CenterScreen" WindowStyle="None"
+        AllowsTransparency="True" Background="Transparent">
+    <Border CornerRadius="20" Background="White" BorderBrush="#EEEEEE" BorderThickness="1">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="15" Color="Black" Opacity="0.1" ShadowDepth="0"/>
+        </Border.Effect>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="60"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="70"/>
+            </Grid.RowDefinitions>
+            
+            <Border Grid.Row="0" CornerRadius="20,20,0,0" Background="#F8F9FA">
+                <TextBlock Text="Apertura de Caja" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center" HorizontalAlignment="Center" Foreground="#333333"/>
+            </Border>
+            
+            <StackPanel Grid.Row="1" Margin="30,20">
+                <TextBlock Text="Ingrese el monto inicial (COP):" Foreground="#666666" Margin="0,0,0,10" HorizontalAlignment="Center"/>
+                <TextBox x:Name="TxtAmount" Text="100.000" FontSize="24" FontWeight="Bold" Foreground="#0066FF" Padding="10" TextAlignment="Center" BorderBrush="#0066FF" BorderThickness="2">
+                    <TextBox.Resources>
+                        <Style TargetType="{x:Type Border}">
+                            <Setter Property="CornerRadius" Value="10"/>
+                        </Style>
+                    </TextBox.Resources>
+                </TextBox>
+                <TextBlock Text="Valor sugerido: 100.000 COP" FontSize="11" Foreground="#999999" Margin="0,5,0,0" HorizontalAlignment="Center"/>
+            </StackPanel>
+            
+            <UniformGrid Grid.Row="2" Columns="2" Margin="30,0,30,20">
+                <Button Content="Omitir" Background="#F0F0F0" Foreground="#666666" Margin="0,0,10,0" Height="40" Click="BtnCancel_Click">
+                    <Button.Resources>
+                        <Style TargetType="{x:Type Border}">
+                            <Setter Property="CornerRadius" Value="8"/>
+                        </Style>
+                    </Button.Resources>
+                </Button>
+                <Button Content="Abrir Caja" Background="#28A745" Foreground="White" FontWeight="Bold" Height="40" Click="BtnConfirm_Click">
+                    <Button.Resources>
+                        <Style TargetType="{x:Type Border}">
+                            <Setter Property="CornerRadius" Value="8"/>
+                        </Style>
+                    </Button.Resources>
+                </Button>
+            </UniformGrid>
+        </Grid>
+    </Border>
+</Window>
