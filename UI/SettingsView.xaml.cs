@@ -24,6 +24,7 @@ namespace ArcangelPos.UI
             bool isAdminMaster = AuthService.CurrentUser?.UserName?.ToLower() == "admin";
             AdminSecuritySection.Visibility = isAdminMaster ? Visibility.Visible : Visibility.Collapsed;
 
+            TxtCurrentVersion.Text = $"Versión Instalada: {UpdateService.GetCurrentVersion()}";
             PrinterNameBox.Text = ConfigService.Current.PrinterName;
             DbIpBox.Text = ConfigService.Current.DbIp;
             TxtBusinessName.Text = ConfigService.Current.BusinessName;
@@ -268,6 +269,11 @@ namespace ArcangelPos.UI
         private void CierreLimitCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             // Optional: handled in Save_Click
+        }
+
+        private async void BtnCheckUpdates_Click(object sender, RoutedEventArgs e)
+        {
+            await UpdateService.CheckForUpdatesAsync(silentIfNoUpdate: false);
         }
     }
 }

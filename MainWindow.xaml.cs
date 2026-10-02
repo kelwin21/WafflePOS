@@ -24,6 +24,7 @@ namespace ArcangelPos
             ApplyStoreIcon();
             ApplyPermissions();
             await CheckCashOpening();
+            _ = UpdateService.CheckForUpdatesAsync(silentIfNoUpdate: true);
         }
 
         // Aplica el icono personalizado de la tienda (.ico) si está configurado

@@ -217,6 +217,16 @@
                         <TextBlock x:Name="LblBackupResult" Opacity="0.7" FontSize="12" Margin="0,0,0,10" TextWrapping="Wrap"/>
                     </StackPanel>
 
+                    <!-- ACTUALIZACIÓN DEL SISTEMA -->
+                    <Separator Margin="0,10"/>
+                    <TextBlock Text="Actualización del Sistema" FontWeight="Bold" Margin="0,15,0,10"/>
+                    <StackPanel Margin="0,0,0,15">
+                        <TextBlock x:Name="TxtCurrentVersion" Text="Versión Instalada: 1.0.0" Opacity="0.8" Margin="0,0,0,10"/>
+                        <Button x:Name="BtnCheckUpdates" Content="🔄 BUSCAR ACTUALIZACIONES" Click="BtnCheckUpdates_Click"
+                                Style="{StaticResource MaterialDesignOutlinedButton}"
+                                HorizontalAlignment="Left"/>
+                    </StackPanel>
+
                     <Button Content="GUARDAR CONFIGURACIÓN" Click="BtnSave_Click" HorizontalAlignment="Right" Margin="0,20,0,0"/>
 
                 </StackPanel>
