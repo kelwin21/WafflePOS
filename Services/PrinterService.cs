@@ -3,13 +3,13 @@ using System.Drawing;
 using System.Drawing.Imaging;
 using System.Runtime.InteropServices;
 using System.IO;
-using ArcangelPos.Models;
-using ArcangelPos.UI;
+using WafflesPos.Models;
+using WafflesPos.UI;
 using System.Linq;
-using ArcangelPos.Data;
+using WafflesPos.Data;
 using Dapper;
 
-namespace ArcangelPos.Services
+namespace WafflesPos.Services
 {
     public class PrinterService
     {

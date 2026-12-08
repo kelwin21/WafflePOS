@@ -2,10 +2,10 @@ using System;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
-using ArcangelPos.Models;
-using ArcangelPos.Services;
+using WafflesPos.Models;
+using WafflesPos.Services;
 
-namespace ArcangelPos.UI
+namespace WafflesPos.UI
 {
     public partial class PaymentMethodsView : UserControl
     {

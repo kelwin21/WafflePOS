@@ -5,10 +5,10 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using ArcangelPos.Models;
-using ArcangelPos.Services;
+using WafflesPos.Models;
+using WafflesPos.Services;
 
-namespace ArcangelPos.UI
+namespace WafflesPos.UI
 {
     public partial class LoadInventoryDialog : Window
     {

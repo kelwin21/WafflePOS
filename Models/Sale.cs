@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace ArcangelPos.Models
+namespace WafflesPos.Models
 {
     public class Sale
     {

@@ -2,10 +2,10 @@ using System;
 using System.Globalization;
 using System.Windows.Controls;
 using System.Windows;
-using ArcangelPos.Services;
-using ArcangelPos.Models;
+using WafflesPos.Services;
+using WafflesPos.Models;
 
-namespace ArcangelPos.UI
+namespace WafflesPos.UI
 {
     public partial class SettingsView : UserControl
     {

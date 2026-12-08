@@ -5,14 +5,14 @@ using System.Runtime.Versioning;
 // Atributos de ensamblado (se definen manualmente porque GenerateAssemblyInfo=false)
 [assembly: TargetPlatform("windows7.0")]
 [assembly: SupportedOSPlatform("windows7.0")]
-[assembly: AssemblyTitle("Arcangel POS")]
-[assembly: AssemblyProduct("Arcangel POS")]
-[assembly: AssemblyCompany("Arcangel Shop")]
+[assembly: AssemblyTitle("Waffles POS")]
+[assembly: AssemblyProduct("Waffles POS")]
+[assembly: AssemblyCompany("Waffles Shop")]
 [assembly: AssemblyDescription("Sistema de Punto de Venta")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
-[assembly: AssemblyInformationalVersion("1.0.0")]
+[assembly: AssemblyVersion("1.0.1.0")]
+[assembly: AssemblyFileVersion("1.0.1.0")]
+[assembly: AssemblyInformationalVersion("1.0.1")]
 
 [assembly:ThemeInfo(
     ResourceDictionaryLocation.None,            //where theme specific resource dictionaries are located

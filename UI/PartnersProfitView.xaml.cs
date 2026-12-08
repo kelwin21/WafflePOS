@@ -5,10 +5,10 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
-using ArcangelPos.Models;
-using ArcangelPos.Services;
+using WafflesPos.Models;
+using WafflesPos.Services;
 
-namespace ArcangelPos.UI
+namespace WafflesPos.UI
 {
     public partial class PartnersProfitView : UserControl
     {

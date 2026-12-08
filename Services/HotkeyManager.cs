@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Windows.Input;
 
-namespace ArcangelPos.Services
+namespace WafflesPos.Services
 {
     public class HotkeyAction
     {

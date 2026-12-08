@@ -1,9 +1,9 @@
 using System.Windows;
-using ArcangelPos.Models;
-using ArcangelPos.Services;
+using WafflesPos.Models;
+using WafflesPos.Services;
 using System;
 
-namespace ArcangelPos.UI
+namespace WafflesPos.UI
 {
     public partial class ClientDialog : Window
     {

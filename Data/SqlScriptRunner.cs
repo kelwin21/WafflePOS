@@ -4,7 +4,7 @@ using System.Text;
 using System.Threading.Tasks;
 using MySqlConnector;
 
-namespace ArcangelPos.Data
+namespace WafflesPos.Data
 {
     /// <summary>
     /// Ejecuta un script SQL completo, soportando la directiva DELIMITER

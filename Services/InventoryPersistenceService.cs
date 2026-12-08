@@ -2,15 +2,15 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
-using ArcangelPos.Models;
+using WafflesPos.Models;
 
-namespace ArcangelPos.Services
+namespace WafflesPos.Services
 {
     public static class InventoryPersistenceService
     {
         private static readonly string FilePath = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-            "ArcangelPos", "pending_inventory.json");
+            "WafflesPos", "pending_inventory.json");
 
         public static void SavePendingLoad(List<StockDetailModel> items)
         {

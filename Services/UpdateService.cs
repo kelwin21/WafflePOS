@@ -7,7 +7,7 @@ using System.Text.Json;
 using System.Threading.Tasks;
 using System.Windows;
 
-namespace ArcangelPos.Services
+namespace WafflesPos.Services
 {
     public class UpdateInfo
     {

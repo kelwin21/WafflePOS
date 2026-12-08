@@ -1,4 +1,4 @@
-# Manual de Instalación de MySQL para Arcangel POS
+# Manual de Instalación de MySQL para Waffles POS
 
 ## Requisitos
 
@@ -10,8 +10,8 @@
 
 ## Opción 1: Instalación Automática (Recomendada)
 
-El instalador de Arcangel POS incluye un script que instala MySQL automáticamente.
-Simplemente ejecute `ArcangelPosSetup.exe` como Administrador y marque la opción **"Instalar MySQL"**.
+El instalador de Waffles POS incluye un script que instala MySQL automáticamente.
+Simplemente ejecute `WafflesPosSetup.exe` como Administrador y marque la opción **"Instalar MySQL"**.
 
 Durante la instalación el asistente le pedirá algunos datos que puede personalizar por tienda:
 
@@ -23,7 +23,7 @@ El script hará todo automáticamente:
 - Lo instalará como servicio de Windows
 - Configurará el puerto por defecto **3306**
 - Establecerá el usuario `root` sin contraseña por defecto (puede cambiarla)
-- Creará la base de datos con el nombre elegido (por defecto `arcangelv2`)
+- Creará la base de datos con el nombre elegido (por defecto `wafflesv2`)
 - Iniciará el servicio automáticamente al encender la PC
 
 > **Nota:** Al abrir la aplicación por primera vez se mostrará un **asistente de configuración inicial**
@@ -88,7 +88,7 @@ En la misma ventana de CMD como Administrador, ejecute:
 
 ```batch
 cd /d "C:\MySQL\mysql-8.0.40-winx64\bin"
-mysqld --install MySQL_Arcangel
+mysqld --install MySQL_Waffles
 ```
 
 Debería ver el mensaje: `Service successfully installed.`
@@ -96,18 +96,18 @@ Debería ver el mensaje: `Service successfully installed.`
 ### Paso 6: Configurar que el servicio inicie automáticamente
 
 ```batch
-sc config MySQL_Arcangel start=auto
+sc config MySQL_Waffles start=auto
 ```
 
 ### Paso 7: Iniciar MySQL
 
 ```batch
-net start MySQL_Arcangel
+net start MySQL_Waffles
 ```
 
 ### Paso 8: Configurar la contraseña de root (opcional)
 
-Por defecto, `root` queda sin contraseña (esto es lo que Arcangel POS espera por defecto).
+Por defecto, `root` queda sin contraseña (esto es lo que Waffles POS espera por defecto).
 
 Si desea establecer una contraseña, ejecute:
 
@@ -147,12 +147,12 @@ Esto permite usar `mysql`, `mysqldump`, etc. desde cualquier terminal.
 1. Reinicie su PC
 2. Abra CMD y ejecute:
 ```batch
-net start | find "MySQL_Arcangel"
+net start | find "MySQL_Waffles"
 ```
-3. Debería ver que el servicio `MySQL_Arcangel` está corriendo
+3. Debería ver que el servicio `MySQL_Waffles` está corriendo
 4. También puede verificar en `services.msc` (Servicios de Windows):
    - Presione `Win + R`, escriba `services.msc`
-   - Busque `MySQL_Arcangel`
+   - Busque `MySQL_Waffles`
    - Verifique que el **Tipo de inicio** sea **Automático**
 
 ---
@@ -165,7 +165,7 @@ net start | find "MySQL_Arcangel"
 - Revise que la carpeta `data` existe y tiene archivos
 
 ### Error: "Access denied for user root"
-- Detenga el servicio: `net stop MySQL_Arcangel`
+- Detenga el servicio: `net stop MySQL_Waffles`
 - Inicie MySQL sin contraseña: 
   ```batch
   cd /d "C:\MySQL\mysql-8.0.40-winx64\bin"
@@ -183,14 +183,14 @@ net start | find "MySQL_Arcangel"
 
 ---
 
-## Puerto y contraseñas usadas por Arcangel POS
+## Puerto y contraseñas usadas por Waffles POS
 
 | Configuración | Valor |
 |--------------|-------|
 | Puerto MySQL | 3306 |
 | Usuario | root |
 | Contraseña (MySQL root) | vacía (por defecto) |
-| Base de datos | arcangelv2 (configurable por tienda) |
+| Base de datos | wafflesv2 (configurable por tienda) |
 | Usuario admin de la aplicación | admin |
 | Contraseña del usuario admin | Ymirkel.21 |
 
@@ -198,7 +198,7 @@ net start | find "MySQL_Arcangel"
 
 ## Configuración inicial de la aplicación (asistente de primer uso)
 
-Al abrir **Arcangel POS** por primera vez (después de instalar y configurar MySQL), se mostrará un
+Al abrir **Waffles POS** por primera vez (después de instalar y configurar MySQL), se mostrará un
 **asistente de configuración inicial** que le permite personalizar cada tienda sin tocar archivos manualmente:
 
 1. **Datos de la tienda:** nombre del negocio, NIT/RUC, dirección y teléfonos.
@@ -218,7 +218,7 @@ Al abrir **Arcangel POS** por primera vez (después de instalar y configurar MyS
 El sistema incluye un **respaldo automático** de la base de datos para proteger su información.
 
 - Los respaldos se guardan en la carpeta **`Backup`** ubicada en la **raíz de instalación** de la aplicación
-  (por ejemplo `C:\SistemaPOS\Backup\backup_arcangelv2_20260906_030000.sql`).
+  (por ejemplo `C:\SistemaPOS\Backup\backup_wafflesv2_20260906_030000.sql`).
 - Se conservan los **últimos 14 respaldos** (los más antiguos se eliminan automáticamente).
 
 ### Configuración del respaldo
@@ -231,10 +231,10 @@ En la aplicación, vaya a **Configuración → Respaldo de Base de Datos** y pod
 - Ver la **fecha del último respaldo** y la carpeta de destino.
 - Pulsar **"Hacer respaldo ahora"** para generar un respaldo manual al instante.
 
-La aplicación registra una **tarea programada de Windows** (`ArcangelPOS_Backup`) que ejecuta el respaldo
+La aplicación registra una **tarea programada de Windows** (`WafflesPOS_Backup`) que ejecuta el respaldo
 de forma automática aunque la aplicación no esté abierta.
 
-> Verifique la tarea creada con: `schtasks /Query /TN ArcangelPOS_Backup`
+> Verifique la tarea creada con: `schtasks /Query /TN WafflesPOS_Backup`
 
 ---
 

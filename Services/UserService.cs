@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using ArcangelPos.Data;
-using ArcangelPos.Models;
+using WafflesPos.Data;
+using WafflesPos.Models;
 using Dapper;
 using BCrypt.Net;
 
-namespace ArcangelPos.Services
+namespace WafflesPos.Services
 {
     public class UserService
     {

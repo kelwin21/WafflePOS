@@ -1,6 +1,6 @@
 using System.Windows;
 
-namespace ArcangelPos.UI
+namespace WafflesPos.UI
 {
     public partial class PasswordDialog : Window
     {

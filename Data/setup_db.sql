@@ -1,8 +1,8 @@
--- Arcangel POS - Initial Database Setup
+-- Waffles POS - Initial Database Setup
 -- Compatible with MySQL 8.0+
 
-CREATE DATABASE IF NOT EXISTS `arcangelv2`;
-USE `arcangelv2`;
+CREATE DATABASE IF NOT EXISTS `wafflesv2`;
+USE `wafflesv2`;
 
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
@@ -255,12 +255,12 @@ CREATE TABLE `vendedores`  (
 -- Basic Data
 -- ----------------------------
 
-INSERT INTO `stores` VALUES (1, 'ARCANGEL SHOP', '1023869409-3', 'Cr. 101 #71B-62', '757 1606 / 3238154815', NOW(), NOW());
+INSERT INTO `stores` VALUES (1, 'Waffles', '1023869409-3', 'Cr. 101 #71B-62', '757 1606 / 3238154815', NOW(), NOW());
 
 INSERT INTO `roles` VALUES (1, 'Admin', 'web', NOW(), NOW());
 
 -- Default User: admin / Ymirkel.21
-INSERT INTO `users` VALUES (1, 'Administrador', 'admin@arcangel.com', NULL, '$2a$12$FzubyeApmZaj8hJSbAGFp.LzHb5nmP5S/VTleeZVfPMYKsy2AzmQ2', NULL, NOW(), NOW(), 'admin', 0, 1);
+INSERT INTO `users` VALUES (1, 'Administrador', 'admin@waffles.com', NULL, '$2a$12$FzubyeApmZaj8hJSbAGFp.LzHb5nmP5S/VTleeZVfPMYKsy2AzmQ2', NULL, NOW(), NOW(), 'admin', 0, 1);
 
 INSERT INTO `means_of_payment` VALUES (1, 'Efectivo', b'1', NOW(), NOW());
 INSERT INTO `means_of_payment` VALUES (2, 'Tarjeta de Crédito', b'1', NOW(), NOW());

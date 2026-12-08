@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using ArcangelPos.Models;
-using ArcangelPos.Data;
+using WafflesPos.Models;
+using WafflesPos.Data;
 using Dapper;
 using System.Linq;
 
-namespace ArcangelPos.Services
+namespace WafflesPos.Services
 {
     public class AuthService
     {

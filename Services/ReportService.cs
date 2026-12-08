@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Dapper;
-using ArcangelPos.Data;
+using WafflesPos.Data;
 using System.Linq;
-using ArcangelPos.Models;
+using WafflesPos.Models;
 
-namespace ArcangelPos.Services
+namespace WafflesPos.Services
 {
     public class ReportService
     {

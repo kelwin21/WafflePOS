@@ -1,7 +1,7 @@
 using System.Windows;
-using ArcangelPos.Services;
+using WafflesPos.Services;
 
-namespace ArcangelPos.UI
+namespace WafflesPos.UI
 {
     public partial class LoginWindow : Window
     {

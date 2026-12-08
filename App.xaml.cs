@@ -1,10 +1,10 @@
 using System;
 using System.Globalization;
 using System.Windows;
-using ArcangelPos.Services;
-using ArcangelPos.UI;
+using WafflesPos.Services;
+using WafflesPos.UI;
 
-namespace ArcangelPos
+namespace WafflesPos
 {
     public partial class App : Application
     {

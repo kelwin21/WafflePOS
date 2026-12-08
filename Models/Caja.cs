@@ -1,6 +1,6 @@
 using System;
 
-namespace ArcangelPos.Models
+namespace WafflesPos.Models
 {
     public class Caja
     {

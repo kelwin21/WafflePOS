@@ -1,8 +1,8 @@
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Collections.ObjectModel;
-using ArcangelPos.Models;
-using ArcangelPos.Services;
+using WafflesPos.Models;
+using WafflesPos.Services;
 using System.Linq;
 using System.Windows;
 using System.Drawing;
@@ -10,7 +10,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 
-namespace ArcangelPos.UI
+namespace WafflesPos.UI
 {
     public partial class SalesView : UserControl
     {
@@ -476,7 +476,12 @@ namespace ArcangelPos.UI
                     await new PreSaleService().DeletePreSaleAsync(_activePreSaleId.Value);
                 }
 
-                if (MessageBox.Show($"Venta #{saleId} exitosa. ¿Desea imprimir el ticket?", "Imprimir", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
+                bool hasPrinter = !string.IsNullOrWhiteSpace(ConfigService.Current.PrinterName);
+                if (!hasPrinter)
+                {
+                    MessageBox.Show($"Venta #{saleId} exitosa.", "Venta", MessageBoxButton.OK, MessageBoxImage.Information);
+                }
+                else if (MessageBox.Show($"Venta #{saleId} exitosa. ¿Desea imprimir el ticket?", "Imprimir", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
                 {
                     try
                     {

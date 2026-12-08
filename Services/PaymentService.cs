@@ -1,10 +1,10 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Dapper;
-using ArcangelPos.Data;
-using ArcangelPos.Models;
+using WafflesPos.Data;
+using WafflesPos.Models;
 
-namespace ArcangelPos.Services
+namespace WafflesPos.Services
 {
     public class PaymentService
     {

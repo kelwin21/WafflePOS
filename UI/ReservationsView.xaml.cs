@@ -1,12 +1,12 @@
 using System.Windows.Controls;
-using ArcangelPos.Services;
-using ArcangelPos.Models;
+using WafflesPos.Services;
+using WafflesPos.Models;
 using System.Windows;
 using System.Collections.Generic;
 using System.Linq;
 using System.Collections.ObjectModel;
 
-namespace ArcangelPos.UI
+namespace WafflesPos.UI
 {
     public partial class ReservationsView : UserControl
     {

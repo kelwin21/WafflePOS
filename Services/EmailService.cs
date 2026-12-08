@@ -5,11 +5,11 @@ using System.Net;
 using System.Net.Mail;
 using System.Text;
 using System.Threading.Tasks;
-using ArcangelPos.Data;
-using ArcangelPos.Models;
+using WafflesPos.Data;
+using WafflesPos.Models;
 using Dapper;
 
-namespace ArcangelPos.Services
+namespace WafflesPos.Services
 {
     public static class EmailService
     {
@@ -97,7 +97,7 @@ namespace ArcangelPos.Services
   <p>Este es un correo de prueba de <strong>{ConfigService.Current.BusinessName}</strong>.</p>
   <p>El sistema está listo para enviar notificaciones de cierre de caja.</p>
   <hr/>
-  <small style='color:#888;'>ArcangelPos — {DateTime.Now:dd/MM/yyyy HH:mm}</small>
+  <small style='color:#888;'>WafflesPos — {DateTime.Now:dd/MM/yyyy HH:mm}</small>
 </body></html>";
 
             await SendEmailAsync(subject, body);
@@ -417,7 +417,7 @@ namespace ArcangelPos.Services
             }
 
             sb.Append(@"
-  <div class='footer'>ArcangelPos — Sistema de Punto de Venta</div>
+  <div class='footer'>WafflesPos — Sistema de Punto de Venta</div>
 </div>
 </body>
 </html>");
@@ -517,7 +517,7 @@ namespace ArcangelPos.Services
     <span style='font-size:20px;'>$ {total:N0}</span>
   </div>
 
-  <div class='footer'>ArcangelPos — Sistema de Punto de Venta</div>
+  <div class='footer'>WafflesPos — Sistema de Punto de Venta</div>
 </div>
 </body>
 </html>");
@@ -567,7 +567,7 @@ namespace ArcangelPos.Services
     <span style='font-size:22px;'>$ {v.Valor:N0}</span>
   </div>
 
-  <div class='footer'>ArcangelPos — Sistema de Punto de Venta</div>
+  <div class='footer'>WafflesPos — Sistema de Punto de Venta</div>
 </div>
 </body>
 </html>";
@@ -675,7 +675,7 @@ namespace ArcangelPos.Services
             }
 
             sb.Append(@"
-  <div class='footer'>ArcangelPos — Sistema de Punto de Venta</div>
+  <div class='footer'>WafflesPos — Sistema de Punto de Venta</div>
 </div>
 </body>
 </html>");
@@ -712,7 +712,7 @@ namespace ArcangelPos.Services
     {(id > 0 ? $"<div style='color:#777; font-size:13px; margin-bottom:6px;'>Referencia: #{id}</div>" : "")}
     <div>{detalle}</div>
   </div>
-  <div class='footer'>ArcangelPos — Sistema de Punto de Venta</div>
+  <div class='footer'>WafflesPos — Sistema de Punto de Venta</div>
 </div>
 </body>
 </html>";
@@ -916,7 +916,7 @@ namespace ArcangelPos.Services
 
             sb.Append($@"
   <div class='footer'>
-    ArcangelPos • {DateTime.Now:dd/MM/yyyy HH:mm} • Reporte automático del sistema
+    WafflesPos • {DateTime.Now:dd/MM/yyyy HH:mm} • Reporte automático del sistema
   </div>
 </div>
 </body>

@@ -1,9 +1,9 @@
 using System;
 using System.Windows;
-using ArcangelPos.Services;
+using WafflesPos.Services;
 using System.Globalization;
 
-namespace ArcangelPos.UI
+namespace WafflesPos.UI
 {
     public partial class CashOpeningDialog : Window
     {

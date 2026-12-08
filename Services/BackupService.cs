@@ -6,7 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using MySqlConnector;
 
-namespace ArcangelPos.Services
+namespace WafflesPos.Services
 {
     /// <summary>
     /// Realiza un respaldo lógico (dump) de la base de datos y lo guarda en la
@@ -55,7 +55,7 @@ namespace ArcangelPos.Services
         public static async Task<string> RunBackupAsync()
         {
             var cfg = ConfigService.Current;
-            string db = string.IsNullOrWhiteSpace(cfg.DbName) ? "arcangelv2" : cfg.DbName;
+            string db = string.IsNullOrWhiteSpace(cfg.DbName) ? "wafflesv2" : cfg.DbName;
             string pwd = SecureStore.Unprotect(cfg.DbPassword);
 
             string connStr = $"Server={cfg.DbIp};Port={cfg.DbPort};Database={db};Uid={cfg.DbUser};Pwd={pwd};SslMode=None;";
@@ -66,7 +66,7 @@ namespace ArcangelPos.Services
 
             var sb = new StringBuilder();
             sb.AppendLine("-- ============================================================");
-            sb.AppendLine("-- Arcangel POS - Backup de Base de Datos");
+            sb.AppendLine("-- Waffles POS - Backup de Base de Datos");
             sb.AppendLine($"-- Fecha: {DateTime.Now:yyyy-MM-dd HH:mm:ss}");
             sb.AppendLine($"-- Base de datos: {db}");
             sb.AppendLine("-- ============================================================");

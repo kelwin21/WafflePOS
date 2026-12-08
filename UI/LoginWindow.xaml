@@ -1,7 +1,7 @@
-<Window x:Class="ArcangelPos.UI.LoginWindow"
+<Window x:Class="WafflesPos.UI.LoginWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Arcángel POS - Iniciar Sesión" Height="450" Width="400"
+        Title="Waffles POS - Iniciar Sesión" Height="450" Width="400"
         WindowStartupLocation="CenterScreen" WindowStyle="None"
         AllowsTransparency="True" Background="Transparent">
     <Border CornerRadius="20" Background="White" BorderBrush="#EEEEEE" BorderThickness="1">
@@ -25,7 +25,7 @@
                 </Border.Background>
                 <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                     <Image Source="/logo.jpg" Height="60" Width="60" Margin="0,0,0,10"/>
-                    <TextBlock Text="ARCÁNGEL POS" FontSize="26" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Waffles POS" FontSize="26" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
                     <TextBlock Text="Gestión Integral de Ventas" FontSize="11" Foreground="#88FFFFFF" HorizontalAlignment="Center"/>
                 </StackPanel>
             </Border>

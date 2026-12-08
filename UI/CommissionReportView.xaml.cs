@@ -2,10 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
-using ArcangelPos.Services;
-using ArcangelPos.Models;
+using WafflesPos.Services;
+using WafflesPos.Models;
 
-namespace ArcangelPos.UI
+namespace WafflesPos.UI
 {
     public partial class CommissionReportView : UserControl
     {

@@ -8,5 +8,5 @@
 *.sln.docstates
 
 ## Ignore installer builds / executables if not desired
-ArcangelPosSetup.exe
+WafflesPosSetup.exe
 scratch/

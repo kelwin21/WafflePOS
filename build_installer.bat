@@ -1,7 +1,7 @@
 @echo off
-title Arcangel POS - Builder
+title Waffles POS - Builder
 echo ============================================
-echo  Construyendo Arcangel POS Installer
+echo  Construyendo Waffles POS Installer
 echo ============================================
 echo.
 
@@ -60,15 +60,15 @@ if "%ISCC%"=="" (
     echo  https://jrsoftware.org/isdl.php
     echo.
     echo  Luego ejecute manualmente:
-    echo  ISCC.exe ArcangelPosInstaller.iss
+    echo  ISCC.exe WafflesPosInstaller.iss
     echo ============================================
 ) else (
-    "%ISCC%" ArcangelPosInstaller.iss
+    "%ISCC%" WafflesPosInstaller.iss
     if %errorlevel% equ 0 (
         echo.
         echo ============================================
         echo  INSTALADOR CREADO EXITOSAMENTE!
-        echo  Archivo: ArcangelPosSetup.exe
+        echo  Archivo: WafflesPosSetup.exe
         echo ============================================
     ) else (
         echo ERROR: Fallo al compilar instalador.

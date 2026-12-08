@@ -1,8 +1,8 @@
 using System;
 using System.Windows;
-using ArcangelPos.Models;
+using WafflesPos.Models;
 
-namespace ArcangelPos.UI
+namespace WafflesPos.UI
 {
     public partial class ProductEditDialog : Window
     {

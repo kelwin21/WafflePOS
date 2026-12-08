@@ -1,5 +1,5 @@
 -- ============================================================
--- Arcangel POS - Migracion / Actualizacion de Base de Datos
+-- Waffles POS - Migracion / Actualizacion de Base de Datos
 -- ============================================================
 -- Script SEGURO e IDEMPOTENTE: se puede ejecutar tantas veces
 -- como se quiera. NO elimina tablas, NO borra datos.
@@ -11,8 +11,8 @@
 -- Compatible con MySQL 8.0+
 -- ============================================================
 
-CREATE DATABASE IF NOT EXISTS `arcangelv2`;
-USE `arcangelv2`;
+CREATE DATABASE IF NOT EXISTS `wafflesv2`;
+USE `wafflesv2`;
 
 SET NAMES utf8mb4;
 
@@ -322,7 +322,7 @@ DROP PROCEDURE IF EXISTS `sp_add_column_if_not_exists`;
 -- ============================================================
 
 INSERT INTO `stores` (id, nombre, nit, direccion, telefonos, created_at, updated_at)
-SELECT 1, 'ARCANGEL SHOP', '1023869409-3', 'Cr. 101 #71B-62', '757 1606 / 3238154815', NOW(), NOW()
+SELECT 1, 'Waffles', '1023869409-3', 'Cr. 101 #71B-62', '757 1606 / 3238154815', NOW(), NOW()
 WHERE NOT EXISTS (SELECT 1 FROM `stores` WHERE id = 1);
 
 INSERT INTO `roles` (id, name, guard_name, created_at, updated_at)
@@ -330,7 +330,7 @@ SELECT 1, 'Admin', 'web', NOW(), NOW()
 WHERE NOT EXISTS (SELECT 1 FROM `roles` WHERE id = 1);
 
 INSERT INTO `users` (id, name, email, email_verified_at, password, remember_token, created_at, updated_at, user_name, status, store)
-SELECT 1, 'Administrador', 'admin@arcangel.com', NULL, '$2a$12$FzubyeApmZaj8hJSbAGFp.LzHb5nmP5S/VTleeZVfPMYKsy2AzmQ2', NULL, NOW(), NOW(), 'admin', 0, 1
+SELECT 1, 'Administrador', 'admin@waffles.com', NULL, '$2a$12$FzubyeApmZaj8hJSbAGFp.LzHb5nmP5S/VTleeZVfPMYKsy2AzmQ2', NULL, NOW(), NOW(), 'admin', 0, 1
 WHERE NOT EXISTS (SELECT 1 FROM `users` WHERE id = 1);
 
 INSERT INTO `means_of_payment` (id, nombre, status, created_at, updated_at)

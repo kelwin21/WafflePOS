@@ -4,10 +4,10 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
-using ArcangelPos.Models;
-using ArcangelPos.Services;
+using WafflesPos.Models;
+using WafflesPos.Services;
 
-namespace ArcangelPos.UI
+namespace WafflesPos.UI
 {
     public partial class EmpleadosView : UserControl
     {

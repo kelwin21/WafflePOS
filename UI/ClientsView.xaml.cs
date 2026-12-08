@@ -1,10 +1,10 @@
 using System.Windows.Controls;
 using System.Windows.Input;
-using ArcangelPos.Services;
+using WafflesPos.Services;
 using System.Windows;
-using ArcangelPos.Models;
+using WafflesPos.Models;
 
-namespace ArcangelPos.UI
+namespace WafflesPos.UI
 {
     public partial class ClientsView : UserControl
     {

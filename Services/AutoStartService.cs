@@ -2,11 +2,11 @@ using System;
 using System.Diagnostics;
 using Microsoft.Win32;
 
-namespace ArcangelPos.Services
+namespace WafflesPos.Services
 {
     public static class AutoStartService
     {
-        private const string AppName = "ArcangelPOS";
+        private const string AppName = "WafflesPOS";
         private const string RunKeyPath = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Run";
 
         public static bool IsAutoStartEnabled()

@@ -2,7 +2,7 @@ using System;
 using System.Security.Cryptography;
 using System.Text;
 
-namespace ArcangelPos.Services
+namespace WafflesPos.Services
 {
     /// <summary>
     /// Protege secretos (contraseñas) en app_settings.json usando DPAPI

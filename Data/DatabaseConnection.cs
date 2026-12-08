@@ -1,9 +1,9 @@
 using System;
 using MySqlConnector;
 using System.Data;
-using ArcangelPos.Services;
+using WafflesPos.Services;
 
-namespace ArcangelPos.Data
+namespace WafflesPos.Data
 {
     public class DatabaseConnection
     {

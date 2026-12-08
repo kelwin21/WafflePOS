@@ -1,9 +1,9 @@
-<Application x:Class="ArcangelPos.App"
+<Application x:Class="WafflesPos.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
-             xmlns:local="clr-namespace:ArcangelPos"
-             xmlns:ui="clr-namespace:ArcangelPos.UI">
+             xmlns:local="clr-namespace:WafflesPos"
+             xmlns:ui="clr-namespace:WafflesPos.UI">
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>

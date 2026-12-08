@@ -40,7 +40,7 @@ if (-not (Test-Path $sqlFile)) {
     exit 1
 }
 
-Write-Host "=== Arcangel POS - Migracion de Base de Datos ===" -ForegroundColor Cyan
+Write-Host "=== Waffles POS - Migracion de Base de Datos ===" -ForegroundColor Cyan
 Write-Host "Servidor: $Server`:$Port" -ForegroundColor Cyan
 Write-Host "Archivo: $sqlFile" -ForegroundColor Cyan
 Write-Host "Aplicando (crea tablas/columnas faltantes, NO borra datos)..." -ForegroundColor Yellow

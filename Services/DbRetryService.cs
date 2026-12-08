@@ -1,8 +1,8 @@
 using System;
 using System.Threading.Tasks;
-using ArcangelPos.Data;
+using WafflesPos.Data;
 
-namespace ArcangelPos.Services
+namespace WafflesPos.Services
 {
     public static class DbRetryService
     {

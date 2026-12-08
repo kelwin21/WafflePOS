@@ -6,10 +6,10 @@ using System.Windows;
 using System.Windows.Media.Imaging;
 using Microsoft.Win32;
 using MySqlConnector;
-using ArcangelPos.Services;
-using ArcangelPos.Data;
+using WafflesPos.Services;
+using WafflesPos.Data;
 
-namespace ArcangelPos.UI
+namespace WafflesPos.UI
 {
     public partial class SetupWindow : Window
     {
@@ -172,7 +172,7 @@ namespace ArcangelPos.UI
                 throw new Exception("No se encontró el archivo de esquema (migrate_db.sql). Revise la instalación.");
 
             string schemaSql = File.ReadAllText(schemaPath, System.Text.Encoding.UTF8);
-            schemaSql = schemaSql.Replace("`arcangelv2`", $"`{db}`");
+            schemaSql = schemaSql.Replace("`wafflesv2`", $"`{db}`");
 
             string dbConn = $"{serverConn}Database={db};";
             using (var c = new MySqlConnection(dbConn))
@@ -208,8 +208,8 @@ namespace ArcangelPos.UI
                 Path.Combine(baseDir, "Data", "migrate_db.sql"),
                 Path.Combine(baseDir, "migrate_db.sql"),
                 Path.Combine(baseDir, "Data", "setup_db.sql"),
-                Path.Combine(@"C:\www\ArcangelPos\Data", "migrate_db.sql"),
-                Path.Combine(@"C:\www\ArcangelPos\Data", "setup_db.sql")
+                Path.Combine(@"C:\www\WafflesPos\Data", "migrate_db.sql"),
+                Path.Combine(@"C:\www\WafflesPos\Data", "setup_db.sql")
             };
             foreach (var p in candidates)
             {

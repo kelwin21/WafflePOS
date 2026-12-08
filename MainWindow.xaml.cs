@@ -1,9 +1,9 @@
 using System.Windows;
 using System.Windows.Input;
-using ArcangelPos.Services;
-using ArcangelPos.UI;
+using WafflesPos.Services;
+using WafflesPos.UI;
 
-namespace ArcangelPos
+namespace WafflesPos
 {
     public partial class MainWindow : Window
     {

@@ -1,4 +1,4 @@
-# start_app.ps1 - Inicio automático de Arcangel POS
+# start_app.ps1 - Inicio automático de Waffles POS
 # Espera a que MySQL esté listo y luego inicia la aplicación
 
 param(
@@ -10,16 +10,16 @@ param(
 if (-not $AppPath) {
     $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
     $possiblePaths = @(
-        Join-Path $scriptDir "ArcangelPos.exe"
-        Join-Path (Join-Path $scriptDir "..") "ArcangelPos.exe"
-        "C:\SistemaPOS\ArcangelPos.exe"
+        Join-Path $scriptDir "WafflesPos.exe"
+        Join-Path (Join-Path $scriptDir "..") "WafflesPos.exe"
+        "C:\SistemaPOS\WafflesPos.exe"
     )
     foreach ($p in $possiblePaths) {
         if (Test-Path $p) { $AppPath = $p; break }
     }
 }
 
-Write-Host "[Arcangel POS] Esperando MySQL en puerto $Port ..." -ForegroundColor Yellow
+Write-Host "[Waffles POS] Esperando MySQL en puerto $Port ..." -ForegroundColor Yellow
 
 $elapsed = 0
 $ready = $false
@@ -36,13 +36,13 @@ while ($elapsed -lt $TimeoutSeconds) {
 }
 
 if (-not $ready) {
-    Write-Host "[Arcangel POS] Tiempo de espera agotado. Intentando iniciar de todas formas..." -ForegroundColor Yellow
+    Write-Host "[Waffles POS] Tiempo de espera agotado. Intentando iniciar de todas formas..." -ForegroundColor Yellow
 }
 
 if (Test-Path $AppPath) {
     Start-Process -FilePath $AppPath
-    Write-Host "[Arcangel POS] Aplicacion iniciada: $AppPath" -ForegroundColor Green
+    Write-Host "[Waffles POS] Aplicacion iniciada: $AppPath" -ForegroundColor Green
 } else {
-    Write-Host "[Arcangel POS] ERROR: No se encontro ArcangelPos.exe" -ForegroundColor Red
-    Write-Host "[Arcangel POS] Buscado en: $AppPath" -ForegroundColor Red
+    Write-Host "[Waffles POS] ERROR: No se encontro WafflesPos.exe" -ForegroundColor Red
+    Write-Host "[Waffles POS] Buscado en: $AppPath" -ForegroundColor Red
 }

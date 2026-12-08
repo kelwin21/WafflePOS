@@ -1,11 +1,11 @@
 using System.Windows.Controls;
 using System.Windows.Input;
-using ArcangelPos.Services;
-using ArcangelPos.Models;
+using WafflesPos.Services;
+using WafflesPos.Models;
 using System.Windows;
 using System;
 
-namespace ArcangelPos.UI
+namespace WafflesPos.UI
 {
     public partial class InventoryView : UserControl
     {

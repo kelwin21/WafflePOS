@@ -1,11 +1,11 @@
-# install_mysql.ps1 - Instalación silenciosa de MySQL para Arcangel POS
+# install_mysql.ps1 - Instalación silenciosa de MySQL para Waffles POS
 # Requiere: Windows 10/11 x64, permisos de Administrador
 param(
     [string]$MySqlVersion = "8.0.40",
     [string]$InstallDir = "C:\MySQL",
     [int]$Port = 3306,
     [string]$RootPassword = "",
-    [string]$ServiceName = "MySQL_Arcangel"
+    [string]$ServiceName = "MySQL_Waffles"
 )
 
 $ErrorActionPreference = "Stop"
@@ -26,7 +26,7 @@ if (Get-Service "$ServiceName" -ErrorAction SilentlyContinue) {
 }
 
 Write-Host "========================================" -ForegroundColor Cyan
-Write-Host "  Instalador de MySQL para Arcangel POS" -ForegroundColor Cyan
+Write-Host "  Instalador de MySQL para Waffles POS" -ForegroundColor Cyan
 Write-Host "========================================" -ForegroundColor Cyan
 Write-Host ""
 Write-Host "Puerto: $Port"

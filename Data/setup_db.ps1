@@ -1,10 +1,10 @@
-# setup_db.ps1 - Inicializador de Base de Datos para Arcangel POS
+# setup_db.ps1 - Inicializador de Base de Datos para Waffles POS
 param(
     [string]$Server = "127.0.0.1",
     [int]$Port = 3306,
     [string]$User = "root",
     [string]$Password = "",
-    [string]$DatabaseName = "arcangelv2",
+    [string]$DatabaseName = "wafflesv2",
     [string]$SqlFile = "Data\migrate_db.sql"
 )
 
@@ -12,7 +12,7 @@ $ErrorActionPreference = "Stop"
 
 function Write-Color($text, $color) { Write-Host $text -ForegroundColor $color }
 
-Write-Color "--- Arcangel POS - Configuracion de Base de Datos ---" Cyan
+Write-Color "--- Waffles POS - Configuracion de Base de Datos ---" Cyan
 Write-Color "Servidor: $Server`:$Port" Cyan
 
 # Esperar a que MySQL este listo
@@ -104,8 +104,8 @@ if (-not $mysqlExe) {
     $env:MYSQL_PWD = $Password
     # Sustituir el nombre de la base de datos elegido en el script SQL
     $sqlContent = Get-Content $fullSqlPath -Raw -Encoding UTF8
-    $sqlContent = $sqlContent -replace 'arcangelv2', $DatabaseName
-    $tempSql = Join-Path $env:TEMP "arcangel_setup_$PID.sql"
+    $sqlContent = $sqlContent -replace 'wafflesv2', $DatabaseName
+    $tempSql = Join-Path $env:TEMP "waffles_setup_$PID.sql"
     Set-Content -Path $tempSql -Value $sqlContent -Encoding UTF8
 
     & $mysqlExe -h $Server -P $Port -u $User --database mysql < $tempSql 2>&1

@@ -2,17 +2,17 @@ using System;
 using System.Diagnostics;
 using System.Globalization;
 
-namespace ArcangelPos.Services
+namespace WafflesPos.Services
 {
     /// <summary>
     /// Registra una tarea programada de Windows que ejecuta el respaldo de la
     /// base de datos de forma automática, sin necesidad de que la aplicación
-    /// esté abierta. La tarea lanza ArcangelPos.exe con el argumento "--backup",
+    /// esté abierta. La tarea lanza WafflesPos.exe con el argumento "--backup",
     /// que la aplicación procesa al iniciar.
     /// </summary>
     public static class BackupScheduler
     {
-        public const string TaskName = "ArcangelPOS_Backup";
+        public const string TaskName = "WafflesPOS_Backup";
 
         /// <summary>
         /// Crea o actualiza la tarea programada según la configuración

@@ -1,17 +1,17 @@
-﻿; Arcangel POS - Instalador Completo
+﻿; Waffles POS - Instalador Completo
 ; Incluye: MySQL opcional, configuracion de BD, inicio automatico
 ; Requiere: Inno Setup 6.0+
 
 [Setup]
-AppName=Arcangel POS
-AppVersion=1.0.0
-AppPublisher=Arcangel Shop
+AppName=Waffles POS
+AppVersion=1.0.1
+AppPublisher=Waffles Shop
 ; ID fijo: permite actualizar sobre instalaciones previas (no instala en paralelo)
 AppId={{8E3F0C41-9C2E-4A3B-B7D1-5F6A2D9C0E18}
 DefaultDirName=C:\SistemaPOS
-DefaultGroupName=Arcangel POS
+DefaultGroupName=Waffles POS
 OutputDir=.
-OutputBaseFilename=ArcangelPosSetup
+OutputBaseFilename=WafflesPosSetup
 Compression=lzma2/max
 SolidCompression=yes
 PrivilegesRequired=admin
@@ -20,14 +20,14 @@ ArchitecturesInstallIn64BitMode=x64compatible
 DisableProgramGroupPage=yes
 DisableReadyPage=no
 ShowLanguageDialog=no
-UninstallDisplayIcon={app}\ArcangelPos.exe
+UninstallDisplayIcon={app}\WafflesPos.exe
 
 [Languages]
 Name: "spanish"; MessagesFile: "compiler:Languages\Spanish.isl"
 
 [Tasks]
 Name: "installmysql"; Description: "Instalar MySQL 8.0 (descarga ~500MB, requiere internet)"; GroupDescription: "Base de Datos:"; Flags: unchecked
-Name: "autostart"; Description: "Iniciar Arcangel POS automaticamente al encender Windows"; GroupDescription: "Inicio Automatico:"; Flags: unchecked
+Name: "autostart"; Description: "Iniciar Waffles POS automaticamente al encender Windows"; GroupDescription: "Inicio Automatico:"; Flags: unchecked
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 
 [Files]
@@ -53,26 +53,26 @@ Source: "MANUAL_MYSQL.md"; DestDir: "{app}\Data"; Flags: ignoreversion
 Source: "logo.jpg"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
-Name: "{group}\Arcangel POS"; Filename: "{app}\ArcangelPos.exe"; WorkingDir: "{app}"
-Name: "{commondesktop}\Arcangel POS"; Filename: "{app}\ArcangelPos.exe"; WorkingDir: "{app}"; Tasks: desktopicon
+Name: "{group}\Waffles POS"; Filename: "{app}\WafflesPos.exe"; WorkingDir: "{app}"
+Name: "{commondesktop}\Waffles POS"; Filename: "{app}\WafflesPos.exe"; WorkingDir: "{app}"; Tasks: desktopicon
 
 [Run]
 ; PASO 1: Agregar al inicio de Windows si se selecciono
 Filename: "cmd.exe"; \
-    Parameters: "/c copy ""{app}\Data\start_app.bat"" ""{userstartup}\ArcangelPOS.bat"" /Y"; \
+    Parameters: "/c copy ""{app}\Data\start_app.bat"" ""{userstartup}\WafflesPOS.bat"" /Y"; \
     WorkingDir: "{app}"; \
     StatusMsg: "Configurando inicio automatico..."; \
     Flags: runhidden; \
     Tasks: autostart
 
 ; PASO 2: Iniciar la aplicacion
-Filename: "{app}\ArcangelPos.exe"; \
-    Description: "Iniciar Arcangel POS ahora"; \
+Filename: "{app}\WafflesPos.exe"; \
+    Description: "Iniciar Waffles POS ahora"; \
     Flags: nowait postinstall skipifsilent unchecked
 
 [UninstallDelete]
 Type: filesandordirs; Name: "{app}\Data"
-Type: files; Name: "{userstartup}\ArcangelPOS.bat"
+Type: files; Name: "{userstartup}\WafflesPOS.bat"
 Type: dirifempty; Name: "{app}"
 
 [Code]
@@ -102,7 +102,7 @@ begin
   DbConfigPage.Values[1] := '3306';
   DbConfigPage.Values[2] := 'root';
   DbConfigPage.Values[3] := '';
-  DbConfigPage.Values[4] := 'arcangelv2';
+  DbConfigPage.Values[4] := 'wafflesv2';
 
   // Pagina para capturar los datos de la tienda
   StoreDataPage := CreateInputQueryPage(
@@ -116,7 +116,7 @@ begin
   StoreDataPage.Add('Dirección:', False);
   StoreDataPage.Add('Teléfonos:', False);
 
-  StoreDataPage.Values[0] := 'ARCANGEL SHOP';
+  StoreDataPage.Values[0] := 'Waffles';
   StoreDataPage.Values[1] := '';
   StoreDataPage.Values[2] := '';
   StoreDataPage.Values[3] := '';
@@ -140,7 +140,7 @@ begin
     StringChange(Lines[i], '"DbPort": 3306', '"DbPort": ' + DbConfigPage.Values[1]);
     StringChange(Lines[i], '"DbUser": "root"', '"DbUser": "' + DbConfigPage.Values[2] + '"');
     StringChange(Lines[i], '"DbPassword": ""', '"DbPassword": "' + DbConfigPage.Values[3] + '"');
-    StringChange(Lines[i], '"DbName": "arcangelv2"', '"DbName": "' + DbConfigPage.Values[4] + '"');
+    StringChange(Lines[i], '"DbName": "wafflesv2"', '"DbName": "' + DbConfigPage.Values[4] + '"');
     StringChange(Lines[i], '"BusinessName": ""', '"BusinessName": "' + StoreDataPage.Values[0] + '"');
   end;
 
@@ -173,7 +173,7 @@ begin
   else if not IsNewInstall then
   begin
     // En actualizaciones sin tarea de MySQL: solo verificar/iniciar el servicio existente
-    Params := '-ExecutionPolicy Bypass -Command "if (Get-Service MySQL_Arcangel -ErrorAction SilentlyContinue) { if ((Get-Service MySQL_Arcangel).Status -ne ''Running'') { net start MySQL_Arcangel } }"';
+    Params := '-ExecutionPolicy Bypass -Command "if (Get-Service MySQL_Waffles -ErrorAction SilentlyContinue) { if ((Get-Service MySQL_Waffles).Status -ne ''Running'') { net start MySQL_Waffles } }"';
     Exec('powershell.exe', Params, ExpandConstant('{app}'), SW_HIDE, ewWaitUntilTerminated, ResultCode);
   end;
 
@@ -210,9 +210,9 @@ begin
   if CurUninstallStep = usPostUninstall then
   begin
     // Preguntar si desea desinstalar MySQL
-    if MsgBox('Desea desinstalar tambien el servicio MySQL_Arcangel?', mbConfirmation, MB_YESNO) = IDYES then
+    if MsgBox('Desea desinstalar tambien el servicio MySQL_Waffles?', mbConfirmation, MB_YESNO) = IDYES then
     begin
-      Exec('cmd.exe', '/c net stop MySQL_Arcangel && sc delete MySQL_Arcangel', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+      Exec('cmd.exe', '/c net stop MySQL_Waffles && sc delete MySQL_Waffles', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
     end;
   end;
 end;

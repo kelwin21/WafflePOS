@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using System.Text.Json;
 
-namespace ArcangelPos.Services
+namespace WafflesPos.Services
 {
     public class AppSettings
     {

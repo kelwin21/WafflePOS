@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using System.Linq;
 
-namespace ArcangelPos.Services
+namespace WafflesPos.Services
 {
     public static class LoggerService
     {
