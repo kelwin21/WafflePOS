@@ -6,7 +6,7 @@
         xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
         xmlns:local="clr-namespace:ArcangelPos"
         mc:Ignorable="d"
-        Title="POS Waffles &amp; Helados - Sistema de Ventas" Height="700" Width="1100"
+        Title="WafflesPOS - Sistema de Ventas" Height="700" Width="1100"
         WindowState="Maximized"
         TextElement.Foreground="{DynamicResource MaterialDesignBody}"
         Background="{DynamicResource MaterialDesignPaper}"
@@ -120,7 +120,7 @@
         <Grid Grid.Column="1" x:Name="MainContent">
             <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                 <materialDesign:PackIcon Kind="Store" Width="100" Height="100" HorizontalAlignment="Center" Foreground="{DynamicResource PrimaryHueMidBrush}"/>
-                <TextBlock Text="Bienvenido al Sistema POS Arcangel" FontSize="24" FontWeight="Light" Margin="0,20"/>
+                <TextBlock Text="Bienvenido al Sistema WafflesPOS" FontSize="24" FontWeight="Light" Margin="0,20"/>
                 <TextBlock Text="Seleccione un módulo para comenzar" HorizontalAlignment="Center" Opacity="0.5"/>
             </StackPanel>
         </Grid>

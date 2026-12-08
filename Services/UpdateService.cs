@@ -83,7 +83,7 @@ namespace ArcangelPos.Services
         private static async Task<UpdateInfo?> FetchLatestReleaseAsync()
         {
             using var client = new HttpClient();
-            client.DefaultRequestHeaders.Add("User-Agent", "ArcangelPos-AutoUpdater");
+            client.DefaultRequestHeaders.Add("User-Agent", "WafflesPOS-AutoUpdater");
 
             var response = await client.GetAsync(GITHUB_RELEASES_URL);
             if (!response.IsSuccessStatusCode) return null;
@@ -137,7 +137,7 @@ namespace ArcangelPos.Services
                 var bytes = await client.GetByteArrayAsync(updateInfo.DownloadUrl);
                 await File.WriteAllBytesAsync(tempPath, bytes);
 
-                MessageBox.Show("La actualización se ha descargado correctamente. La aplicación se cerrará para ejecutar el instalador.", "Actualizando Arcangel POS", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show("La actualización se ha descargado correctamente. La aplicación se cerrará para ejecutar el instalador.", "Actualizando WafflesPOS", MessageBoxButton.OK, MessageBoxImage.Information);
 
                 Process.Start(new ProcessStartInfo
                 {
