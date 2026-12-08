@@ -41,20 +41,24 @@ namespace ArcangelPos.UI
                 {
                     var details = await _preSaleService.GetPreSaleDetailsAsync(ps.Id);
                     
-                    // Find MainWindow and the SalesView inside it
-                    var mainWindow = Application.Current.MainWindow as MainWindow;
+                    // Buscar la ventana principal real (LoginWindow pudo haber sido Application.Current.MainWindow)
+                    var mainWindow = Window.GetWindow(this) as MainWindow
+                                     ?? Application.Current.MainWindow as MainWindow
+                                     ?? Application.Current.Windows.OfType<MainWindow>().FirstOrDefault();
                     if (mainWindow != null)
                     {
                         var salesView = new SalesView();
                         salesView.LoadFromPreSale(ps, details);
-                        
+
                         mainWindow.MainContent.Children.Clear();
                         mainWindow.MainContent.Children.Add(salesView);
-                        
-                        // We could delete it now or wait for the sale to finish. 
-                        // Usually it's better to wait until finished to avoid data loss.
-                        // But for "Retake", typically it disappears from the hold list.
-                        await _preSaleService.DeletePreSaleAsync(ps.Id);
+
+                        // Si no tiene mesa (para llevar), se retira de la lista de espera al retomar;
+                        // si es mesa, se mantiene hasta que se cobre la cuenta.
+                        if (!ps.TableNumber.HasValue || ps.TableNumber.Value <= 0)
+                        {
+                            await _preSaleService.DeletePreSaleAsync(ps.Id);
+                        }
                     }
                 }
                 catch (Exception ex)
@@ -68,7 +72,7 @@ namespace ArcangelPos.UI
         {
             if ((sender as Button)?.Tag is PreSale ps)
             {
-                if (MessageBox.Show($"¿Eliminar la pre-venta de {ps.ClientName}?", "Confirmar", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
+                if (MessageBox.Show($"¿Eliminar la cuenta en espera de {ps.TableDisplay}?", "Confirmar", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
                 {
                     await _preSaleService.DeletePreSaleAsync(ps.Id);
                     LoadData();

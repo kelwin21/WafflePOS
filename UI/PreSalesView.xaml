@@ -14,7 +14,7 @@
 
         <materialDesign:Card Padding="15" Margin="0,0,0,15">
             <StackPanel Orientation="Horizontal">
-                <TextBlock Text="Ventas en Espera (Pre-ventas)" FontSize="22" FontWeight="Bold" VerticalAlignment="Center"/>
+                <TextBlock Text="Mesas en Espera" FontSize="22" FontWeight="Bold" VerticalAlignment="Center"/>
                 <Button Content="Actualizar" Margin="30,0,0,0" Click="Refresh_Click"/>
             </StackPanel>
         </materialDesign:Card>
@@ -22,15 +22,14 @@
         <materialDesign:Card Grid.Row="1" Padding="10">
             <DataGrid x:Name="DGPreSales" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="60"/>
+                    <DataGridTextColumn Header="Mesa" Binding="{Binding TableDisplay}" Width="*"/>
+                    <DataGridTextColumn Header="Monto" Binding="{Binding FormattedTotal}" Width="150" FontWeight="Bold"/>
                     <DataGridTextColumn Header="Fecha" Binding="{Binding CreatedAt, StringFormat={}{0:dd/MM/yyyy HH:mm}}" Width="150"/>
-                    <DataGridTextColumn Header="Cliente" Binding="{Binding ClientName}" Width="*"/>
-                    <DataGridTextColumn Header="Documento" Binding="{Binding ClientDocument}" Width="120"/>
                     <DataGridTemplateColumn Width="250" Header="Acciones">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <StackPanel Orientation="Horizontal">
-                                    <Button Content="RETOMAR" Click="Resume_Click" Margin="0,0,10,0" Tag="{Binding}"/>
+                                    <Button Content="CONTINUAR" Click="Resume_Click" Margin="0,0,10,0" Tag="{Binding}"/>
                                     <Button Content="ELIMINAR" Style="{StaticResource MaterialDesignOutlinedButton}" Foreground="Red" BorderBrush="Red" Click="Delete_Click" Tag="{Binding}"/>
                                 </StackPanel>
                             </DataTemplate>

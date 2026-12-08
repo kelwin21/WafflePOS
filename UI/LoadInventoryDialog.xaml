@@ -19,10 +19,10 @@
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="100"/>
-                    <ColumnDefinition Width="120"/>
-                    <ColumnDefinition Width="120"/>
-                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="0"/>
+                    <ColumnDefinition Width="0"/>
+                    <ColumnDefinition Width="140"/>
+                    <ColumnDefinition Width="180"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 
@@ -35,14 +35,14 @@
                               Height="30" DisplayMemberPath="Name"/>
                 </StackPanel>
 
-                <StackPanel Grid.Column="1" Margin="5,0">
+                <StackPanel Grid.Column="1" Margin="5,0" Visibility="Collapsed">
                     <TextBlock Text="Cant" FontSize="11" Opacity="0.6"/>
-                    <TextBox x:Name="QtyBox" Height="30"/>
+                    <TextBox x:Name="QtyBox" Height="30" Text="1"/>
                 </StackPanel>
 
-                <StackPanel Grid.Column="2" Margin="5,0">
+                <StackPanel Grid.Column="2" Margin="5,0" Visibility="Collapsed">
                     <TextBlock Text="$ Compra" FontSize="11" Opacity="0.6"/>
-                    <TextBox x:Name="BuyPriceBox" Height="30"/>
+                    <TextBox x:Name="BuyPriceBox" Height="30" Text="0"/>
                 </StackPanel>
 
                 <StackPanel Grid.Column="3" Margin="5,0">
@@ -51,6 +51,18 @@
                 </StackPanel>
 
                 <StackPanel Grid.Column="4" Margin="5,0">
+                    <TextBlock Text="Categoría" FontSize="11" Opacity="0.6"/>
+                    <ComboBox x:Name="CategoryComboBox" Height="30" IsEditable="True">
+                        <ComboBoxItem Content="Waffles" IsSelected="True"/>
+                        <ComboBoxItem Content="Granizados"/>
+                        <ComboBoxItem Content="Helados"/>
+                        <ComboBoxItem Content="Toppings"/>
+                        <ComboBoxItem Content="Bebidas"/>
+                        <ComboBoxItem Content="Otros"/>
+                    </ComboBox>
+                </StackPanel>
+
+                <StackPanel Grid.Column="4" Margin="5,0" Visibility="Collapsed">
                     <TextBlock Text="Proveedor" FontSize="11" Opacity="0.6"/>
                     <Grid>
                         <Grid.ColumnDefinitions>
@@ -80,9 +92,10 @@
         <DataGrid Grid.Row="2" x:Name="EntryGrid" AutoGenerateColumns="False" CanUserAddRows="False">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="Producto" Binding="{Binding ProductName}" Width="*"/>
-                <DataGridTextColumn Header="Cantidad" Binding="{Binding Quantity}" Width="80"/>
-                <DataGridTextColumn Header="P. Compra" Binding="{Binding PriceBuy, StringFormat={}$ {0:N0}}" Width="120"/>
-                <DataGridTextColumn Header="P. Venta" Binding="{Binding PriceSale, StringFormat={}$ {0:N0}}" Width="120"/>
+                <DataGridTextColumn Header="Categoría" Binding="{Binding Category}" Width="140"/>
+                <DataGridTextColumn Header="Cantidad" Binding="{Binding Quantity}" Width="80" Visibility="Collapsed"/>
+                <DataGridTextColumn Header="P. Compra" Binding="{Binding PriceBuy, StringFormat={}$ {0:N0}}" Width="120" Visibility="Collapsed"/>
+                <DataGridTextColumn Header="P. Venta" Binding="{Binding PriceSale, StringFormat={}$ {0:N0}}" Width="130"/>
                 <DataGridTemplateColumn Width="60">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
@@ -104,7 +117,7 @@
             </Grid.ColumnDefinitions>
 
             <!-- Resumen -->
-            <materialDesign:Card Grid.Column="0" Padding="15,8" VerticalAlignment="Center">
+            <materialDesign:Card Grid.Column="0" Padding="15,8" VerticalAlignment="Center" Visibility="Collapsed">
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Text="GASTADO: " FontWeight="Bold" FontSize="13" VerticalAlignment="Center"/>
                     <TextBlock x:Name="TotalBuyText" Text="$ 0" FontWeight="Bold" FontSize="15" Foreground="DarkRed" VerticalAlignment="Center" Margin="0,0,20,0"/>

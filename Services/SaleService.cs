@@ -57,9 +57,9 @@ namespace ArcangelPos.Services
                                        VALUES (@IdSale, @Cantidad, @IdProduct, @Precio, @CreatedAt, @UpdatedAt)";
                     await connection.ExecuteAsync(prodSql, new { product.IdSale, product.Cantidad, product.IdProduct, product.Precio, CreatedAt = now, UpdatedAt = now }, transaction);
 
-                    // Actualizar Stock
-                    string stockSql = @"UPDATE products SET quantity = quantity - @Cantidad, updated_at = @UpdatedAt WHERE id = @IdProduct";
-                    await connection.ExecuteAsync(stockSql, new { Cantidad = product.Cantidad, IdProduct = product.IdProduct, UpdatedAt = now }, transaction);
+                    // Stock infinito: no se reduce el stock al vender
+                    // string stockSql = @"UPDATE products SET quantity = quantity - @Cantidad, updated_at = @UpdatedAt WHERE id = @IdProduct";
+                    // await connection.ExecuteAsync(stockSql, new { Cantidad = product.Cantidad, IdProduct = product.IdProduct, UpdatedAt = now }, transaction);
                 }
 
                 // 3. Insertar Descuento si existe

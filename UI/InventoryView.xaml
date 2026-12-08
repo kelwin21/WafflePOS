@@ -15,26 +15,47 @@
 
         <StackPanel Grid.Row="0">
             <materialDesign:Card Padding="15" Margin="0,0,0,10">
-                <StackPanel Orientation="Horizontal">
+                <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <TextBox Style="{StaticResource MaterialDesignOutlinedTextBox}"
                              materialDesign:HintAssist.Hint="Buscar Producto en Inventario"
-                             Width="350"
+                             Width="250"
                              x:Name="SearchBox"
                              KeyUp="SearchBox_KeyUp"/>
+                    <ComboBox x:Name="CategoryFilterCombo"
+                              Style="{StaticResource MaterialDesignOutlinedComboBox}"
+                              materialDesign:HintAssist.Hint="Categoría"
+                              Width="150" Margin="10,0,0,0"
+                              SelectionChanged="Filter_Changed">
+                        <ComboBoxItem Content="Todas" IsSelected="True"/>
+                        <ComboBoxItem Content="Waffles"/>
+                        <ComboBoxItem Content="Granizados"/>
+                        <ComboBoxItem Content="Helados"/>
+                        <ComboBoxItem Content="Toppings"/>
+                        <ComboBoxItem Content="Bebidas"/>
+                        <ComboBoxItem Content="Otros"/>
+                    </ComboBox>
+                    <CheckBox x:Name="LowStockOnlyCheck" Content="Solo Stock Bajo"
+                              VerticalAlignment="Center" Margin="12,0,0,0"
+                              Checked="Filter_Changed" Unchecked="Filter_Changed" Visibility="Collapsed"/>
+                    <Button Style="{StaticResource MaterialDesignRaisedButton}" 
+                            Content="+ NUEVO PRODUCTO" 
+                            Margin="15,0,0,0"
+                            Background="#2E7D32" BorderBrush="#2E7D32"
+                            Click="NewProduct_Click"/>
                     <Button Style="{StaticResource MaterialDesignRaisedButton}" 
                             Content="ACTUALIZAR" 
-                            Margin="20,0,0,0"
+                            Margin="10,0,0,0"
                             Click="Refresh_Click"/>
                     <Button Style="{StaticResource MaterialDesignOutlinedButton}" 
                             Content="CORREGIR NEGATIVOS" 
                             Margin="10,0,0,0"
                             ToolTip="Pone en cero todos los productos con stock negativo"
-                            Click="FixNegatives_Click"/>
+                            Click="FixNegatives_Click" Visibility="Collapsed"/>
                     <Button x:Name="BtnLoadNew" Style="{StaticResource MaterialDesignRaisedSecondaryButton}" 
                             Content="CARGAR INVENTARIO NUEVO" 
                             Margin="10,0,0,0"
                             Click="LoadInventory_Click"/>
-                </StackPanel>
+                </WrapPanel>
             </materialDesign:Card>
 
             <materialDesign:Card x:Name="PendingLoadPanel" Padding="10" Margin="0,0,0,15" Background="Orange" Visibility="Collapsed">
@@ -57,12 +78,24 @@
 
         <materialDesign:Card Grid.Row="1" Padding="0">
             <DataGrid x:Name="InventoryGrid" AutoGenerateColumns="False" CanUserAddRows="False" CellEditEnding="InventoryGrid_CellEditEnding">
+                <DataGrid.RowStyle>
+                    <Style TargetType="DataGridRow" BasedOn="{StaticResource MaterialDesignDataGridRow}">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsLowStock}" Value="True">
+                                <Setter Property="Background" Value="#FFF3E0"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </DataGrid.RowStyle>
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="60" IsReadOnly="True"/>
                     <DataGridTextColumn Header="Nombre" Binding="{Binding Name}" Width="*" IsReadOnly="True"/>
-                    <DataGridTextColumn Header="Stock Anterior" Binding="{Binding QuantityOld}" Width="120" IsReadOnly="True" Foreground="Gray"/>
-                    <DataGridTextColumn Header="Stock Actual" Binding="{Binding Quantity}" Width="120" IsReadOnly="False" FontWeight="Bold"/>
-                    <DataGridTextColumn Header="Precio Venta" Binding="{Binding PriceSale}" Width="150" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="Categoría" Binding="{Binding Category}" Width="120" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="Stock Anterior" Binding="{Binding QuantityOld}" Width="105" IsReadOnly="True" Foreground="Gray" Visibility="Collapsed"/>
+                    <DataGridTextColumn Header="Stock Actual" Binding="{Binding Quantity}" Width="105" IsReadOnly="False" FontWeight="Bold" Visibility="Collapsed"/>
+                    <DataGridTextColumn Header="Stock Mín." Binding="{Binding MinStock}" Width="90" IsReadOnly="True" Foreground="Gray" Visibility="Collapsed"/>
+                    <DataGridTextColumn Header="Costo" Binding="{Binding CostPrice, StringFormat='$ {0:N0}'}" Width="100" IsReadOnly="True" Visibility="Collapsed"/>
+                    <DataGridTextColumn Header="Precio Venta" Binding="{Binding PriceSale}" Width="120" IsReadOnly="True"/>
                     <DataGridTemplateColumn Width="100">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>

@@ -6,7 +6,7 @@
         xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
         xmlns:local="clr-namespace:ArcangelPos"
         mc:Ignorable="d"
-        Title="Arcangel POS - Sistema de Ventas" Height="700" Width="1100"
+        Title="POS Waffles &amp; Helados - Sistema de Ventas" Height="700" Width="1100"
         WindowState="Maximized"
         TextElement.Foreground="{DynamicResource MaterialDesignBody}"
         Background="{DynamicResource MaterialDesignPaper}"
@@ -46,9 +46,6 @@
                                 <Button x:Name="BtnVentasList" Style="{StaticResource MaterialDesignFlatButton}" Height="40" Padding="0" HorizontalContentAlignment="Left" Click="VentasHistory_Click" ToolTip="Historial de Ventas">
                                     <StackPanel Orientation="Horizontal"><materialDesign:PackIcon Kind="History" Width="22" Height="22" VerticalAlignment="Center" Margin="14,0,10,0"/><TextBlock x:Name="TxtBtnVentasList" Text="VENTAS (HISTORIAL)" VerticalAlignment="Center"/></StackPanel>
                                 </Button>
-                                <Button x:Name="BtnApartados" Style="{StaticResource MaterialDesignFlatButton}" Height="40" Padding="0" HorizontalContentAlignment="Left" Click="Apartados_Click" ToolTip="Apartados">
-                                    <StackPanel Orientation="Horizontal"><materialDesign:PackIcon Kind="CalendarClock" Width="22" Height="22" VerticalAlignment="Center" Margin="14,0,10,0"/><TextBlock x:Name="TxtBtnApartados" Text="APARTADOS" VerticalAlignment="Center"/></StackPanel>
-                                </Button>
                                 <Button x:Name="BtnDevoluciones" Style="{StaticResource MaterialDesignFlatButton}" Height="40" Padding="0" HorizontalContentAlignment="Left" Click="Devoluciones_Click" ToolTip="Devoluciones">
                                     <StackPanel Orientation="Horizontal"><materialDesign:PackIcon Kind="Undo" Width="22" Height="22" VerticalAlignment="Center" Margin="14,0,10,0"/><TextBlock x:Name="TxtBtnDevoluciones" Text="DEVOLUCIONES" VerticalAlignment="Center"/></StackPanel>
                                 </Button>
@@ -62,8 +59,8 @@
                                 <Button x:Name="BtnUsuarios" Style="{StaticResource MaterialDesignFlatButton}" Height="40" Padding="0" HorizontalContentAlignment="Left" Click="Usuarios_Click" ToolTip="Usuarios">
                                     <StackPanel Orientation="Horizontal"><materialDesign:PackIcon Kind="AccountGroup" Width="22" Height="22" VerticalAlignment="Center" Margin="14,0,10,0"/><TextBlock x:Name="TxtBtnUsuarios" Text="USUARIOS" VerticalAlignment="Center"/></StackPanel>
                                 </Button>
-                                <Button x:Name="BtnPreSales" Style="{StaticResource MaterialDesignFlatButton}" Height="40" Padding="0" HorizontalContentAlignment="Left" Click="PreSales_Click" ToolTip="Pre-Ventas (Admin)">
-                                    <StackPanel Orientation="Horizontal"><materialDesign:PackIcon Kind="ClipboardList" Width="22" Height="22" VerticalAlignment="Center" Margin="14,0,10,0"/><TextBlock x:Name="TxtBtnPreSales" Text="PRE-VENTAS" VerticalAlignment="Center"/></StackPanel>
+                                <Button x:Name="BtnPreSales" Style="{StaticResource MaterialDesignFlatButton}" Height="40" Padding="0" HorizontalContentAlignment="Left" Click="PreSales_Click" ToolTip="Mesas en Espera">
+                                    <StackPanel Orientation="Horizontal"><materialDesign:PackIcon Kind="TableChair" Width="22" Height="22" VerticalAlignment="Center" Margin="14,0,10,0"/><TextBlock x:Name="TxtBtnPreSales" Text="MESAS" VerticalAlignment="Center"/></StackPanel>
                                 </Button>
                                 <Button x:Name="BtnTiendas" Style="{StaticResource MaterialDesignFlatButton}" Height="40" Padding="0" HorizontalContentAlignment="Left" Click="Stores_Click" ToolTip="Tiendas">
                                     <StackPanel Orientation="Horizontal"><materialDesign:PackIcon Kind="Store" Width="22" Height="22" VerticalAlignment="Center" Margin="14,0,10,0"/><TextBlock x:Name="TxtBtnTiendas" Text="TIENDAS" VerticalAlignment="Center"/></StackPanel>
@@ -83,9 +80,6 @@
                                 <Button x:Name="BtnInventario" Style="{StaticResource MaterialDesignFlatButton}" Height="40" Padding="0" HorizontalContentAlignment="Left" Click="Inventario_Click" ToolTip="Inventarios">
                                     <StackPanel Orientation="Horizontal"><materialDesign:PackIcon Kind="Package" Width="22" Height="22" VerticalAlignment="Center" Margin="14,0,10,0"/><TextBlock x:Name="TxtBtnInventario" Text="INVENTARIOS" VerticalAlignment="Center"/></StackPanel>
                                 </Button>
-                                <Button x:Name="BtnClientes" Style="{StaticResource MaterialDesignFlatButton}" Height="40" Padding="0" HorizontalContentAlignment="Left" Click="Clientes_Click" ToolTip="Clientes">
-                                    <StackPanel Orientation="Horizontal"><materialDesign:PackIcon Kind="Account" Width="22" Height="22" VerticalAlignment="Center" Margin="14,0,10,0"/><TextBlock x:Name="TxtBtnClientes" Text="CLIENTES" VerticalAlignment="Center"/></StackPanel>
-                                </Button>
                                 <Button x:Name="BtnEmpleados" Style="{StaticResource MaterialDesignFlatButton}" Height="40" Padding="0" HorizontalContentAlignment="Left" Click="Empleados_Click" ToolTip="Empleados">
                                     <StackPanel Orientation="Horizontal"><materialDesign:PackIcon Kind="AccountTie" Width="22" Height="22" VerticalAlignment="Center" Margin="14,0,10,0"/><TextBlock x:Name="TxtBtnEmpleados" Text="EMPLEADOS" VerticalAlignment="Center"/></StackPanel>
                                 </Button>
@@ -94,7 +88,7 @@
 
                         <Expander x:Name="ExpReportes" Header="REPORTES" Tag="REPORTES" IsExpanded="True" HorizontalContentAlignment="Stretch" Margin="0,10,0,0" Padding="0">
                             <StackPanel x:Name="StackReportes" Margin="10,0,0,0">
-                                <Button x:Name="BtnStockReport" Style="{StaticResource MaterialDesignFlatButton}" Height="40" Padding="0" HorizontalContentAlignment="Left" Click="StockReport_Click" ToolTip="Inventario (Stock)">
+                                <Button x:Name="BtnStockReport" Style="{StaticResource MaterialDesignFlatButton}" Height="40" Padding="0" HorizontalContentAlignment="Left" Click="StockReport_Click" ToolTip="Inventario (Stock)" Visibility="Collapsed">
                                     <StackPanel Orientation="Horizontal"><materialDesign:PackIcon Kind="PackageVariant" Width="22" Height="22" VerticalAlignment="Center" Margin="14,0,10,0"/><TextBlock x:Name="TxtBtnStockReport" Text="INVENTARIO (STOCK)" VerticalAlignment="Center"/></StackPanel>
                                 </Button>
                                 <Button x:Name="BtnComisiones" Style="{StaticResource MaterialDesignFlatButton}" Height="40" Padding="0" HorizontalContentAlignment="Left" Click="Comisiones_Click" ToolTip="Comisiones">
@@ -102,6 +96,9 @@
                                 </Button>
                                 <Button x:Name="BtnCierre" Style="{StaticResource MaterialDesignFlatButton}" Height="40" Padding="0" HorizontalContentAlignment="Left" Click="Reportes_Click" ToolTip="Corte Z / Cierre">
                                     <StackPanel Orientation="Horizontal"><materialDesign:PackIcon Kind="ChartBox" Width="22" Height="22" VerticalAlignment="Center" Margin="14,0,10,0"/><TextBlock x:Name="TxtBtnCierre" Text="CORTE Z / CIERRE" VerticalAlignment="Center"/></StackPanel>
+                                </Button>
+                                <Button x:Name="BtnSociosGanancias" Style="{StaticResource MaterialDesignFlatButton}" Height="40" Padding="0" HorizontalContentAlignment="Left" Click="SociosGanancias_Click" ToolTip="Ganancias de Socios">
+                                    <StackPanel Orientation="Horizontal"><materialDesign:PackIcon Kind="AccountCash" Width="22" Height="22" VerticalAlignment="Center" Margin="14,0,10,0"/><TextBlock x:Name="TxtBtnSociosGanancias" Text="GANANCIAS SOCIOS" VerticalAlignment="Center"/></StackPanel>
                                 </Button>
                             </StackPanel>
                         </Expander>

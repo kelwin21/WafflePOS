@@ -26,6 +26,8 @@ namespace ArcangelPos.UI
         public ObservableCollection<PaymentAllocation> AppliedPayments { get; set; } = new ObservableCollection<PaymentAllocation>();
         public Client SelectedClient { get; set; }
         private ulong? _activeReservationId = null;
+        private ulong? _activePreSaleId = null;
+        private bool _suppressTableChange = false;
         private decimal _lastSaleTotal = 0;
 
         public SalesView()
@@ -33,6 +35,7 @@ namespace ArcangelPos.UI
             InitializeComponent();
             SalesGrid.ItemsSource = CurrentSale;
             PaymentsListBox.ItemsSource = AppliedPayments;
+            LoadTables();
             
             CurrentSale.CollectionChanged += (s, e) => {
                 foreach (var item in CurrentSale) {
@@ -40,6 +43,7 @@ namespace ArcangelPos.UI
                     item.PropertyChanged += Item_PropertyChanged;
                 }
                 UpdateTotal();
+                if (!_suppressTableChange) _ = AutoSaveTableAsync();
             };
             AppliedPayments.CollectionChanged += (s, e) => UpdateTotal();
             
@@ -57,12 +61,20 @@ namespace ArcangelPos.UI
 
                 var vendedores = await _vendedorService.GetActive();
                 VendedorComboBox.ItemsSource = vendedores;
+                var currentUserName = AuthService.CurrentUser?.Name;
+                if (!string.IsNullOrWhiteSpace(currentUserName))
+                {
+                    var match = System.Linq.Enumerable.FirstOrDefault(vendedores, v =>
+                        string.Equals(v.Nombre, currentUserName, StringComparison.OrdinalIgnoreCase));
+                    if (match != null) VendedorComboBox.SelectedItem = match;
+                }
             } catch { }
         }
 
         private void Item_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
         {
             UpdateTotal();
+            _ = AutoSaveTableAsync();
         }
 
         // --- SEARCH LOGIC ---
@@ -117,6 +129,7 @@ namespace ArcangelPos.UI
             if (ProductComboBox.SelectedItem is Product product)
             {
                 AddProductToSale(product);
+            // AutoSaveTableAsync is called inside AddProductToSale
             }
         }
 
@@ -145,6 +158,7 @@ namespace ArcangelPos.UI
             }
             ProductComboBox.SelectedItem = null;
             ProductComboBox.Text = "";
+            if (!_suppressTableChange) _ = AutoSaveTableAsync();
         }
         
         private async void ClientComboBox_KeyUp(object sender, KeyEventArgs e)
@@ -457,6 +471,11 @@ namespace ArcangelPos.UI
                     await _resService.CompleteReservationAsync(_activeReservationId.Value, saleId);
                 }
 
+                if (_activePreSaleId.HasValue)
+                {
+                    await new PreSaleService().DeletePreSaleAsync(_activePreSaleId.Value);
+                }
+
                 if (MessageBox.Show($"Venta #{saleId} exitosa. ¿Desea imprimir el ticket?", "Imprimir", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
                 {
                     try
@@ -536,13 +555,18 @@ namespace ArcangelPos.UI
         private void Reset()
         {
             _activeReservationId = null;
+            _activePreSaleId = null;
             ReservationInfoPanel.Visibility = Visibility.Collapsed;
+            _suppressTableChange = true;
+            TableComboBox.SelectedIndex = 0;
             CurrentSale.Clear();
+            _suppressTableChange = false;
             AppliedPayments.Clear();
             DiscAmountBox.Clear();
             DiscPercentBox.Clear();
             ObservacionesBox.Clear();
             UpdateTotal();
+            _ = AutoSaveTableAsync();
         }
 
         private void RemoveItem_Click(object sender, RoutedEventArgs e)
@@ -660,6 +684,7 @@ namespace ArcangelPos.UI
             ClientComboBox.Text = res.ClientName;
             ClientComboBox.SelectedItem = SelectedClient; // Intentar asignar como item seleccionado
             
+            TableComboBox.SelectedIndex = 0;
             CurrentSale.Clear();
             foreach(var p in products)
             {
@@ -678,34 +703,189 @@ namespace ArcangelPos.UI
             VendedorComboBox.IsEnabled = false;
             
             UpdateTotal();
+            _ = AutoSaveTableAsync();
+        }
+
+        private void LoadTables()
+        {
+            var items = new System.Collections.Generic.List<string> { "Para Llevar / Sin Mesa" };
+            int count = ConfigService.Current.TableCount > 0 ? ConfigService.Current.TableCount : 10;
+            for (int i = 1; i <= count; i++)
+            {
+                items.Add($"Mesa {i}");
+            }
+            TableComboBox.ItemsSource = items;
+            if (TableComboBox.SelectedIndex < 0) TableComboBox.SelectedIndex = 0;
+        }
+
+        private void ConfigTables_Click(object sender, RoutedEventArgs e)
+        {
+            var dlg = new InputDialog("Ingrese la cantidad de mesas disponibles:", ConfigService.Current.TableCount.ToString());
+            if (dlg.ShowDialog() == true && int.TryParse(dlg.InputText, out int newCount) && newCount >= 0 && newCount <= 100)
+            {
+                ConfigService.Current.TableCount = newCount;
+                ConfigService.Save();
+                LoadTables();
+            }
+        }
+
+        private int? GetSelectedTableNumber()
+        {
+            int idx = TableComboBox.SelectedIndex;
+            return idx > 0 ? idx : (int?)null;
+        }
+
+        private async void TableComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (_suppressTableChange) return;
+            int? tableNum = GetSelectedTableNumber();
+            if (!tableNum.HasValue)
+            {
+                _activePreSaleId = null;
+                _suppressTableChange = true;
+                CurrentSale.Clear();
+                _suppressTableChange = false;
+                UpdateTotal();
+                return;
+            }
+
+            try
+            {
+                var preSaleService = new PreSaleService();
+                var existing = await preSaleService.GetPreSaleByTableAsync(tableNum.Value, 1);
+                _suppressTableChange = true;
+                if (existing != null)
+                {
+                    _activePreSaleId = existing.Id;
+                    var prods = await preSaleService.GetPreSaleDetailsAsync(existing.Id);
+                    CurrentSale.Clear();
+                    foreach (var p in prods)
+                    {
+                        CurrentSale.Add(new SaleItemViewModel
+                        {
+                            IdProduct = p.IdProduct,
+                            ProductName = p.ProductName,
+                            Cantidad = p.Cantidad,
+                            Precio = (int)p.Precio
+                        });
+                    }
+                    UpdateTotal();
+                }
+                else
+                {
+                    _activePreSaleId = null;
+                    CurrentSale.Clear();
+                    UpdateTotal();
+                }
+                _suppressTableChange = false;
+            }
+            catch { _suppressTableChange = false; }
         }
 
         public void LoadFromPreSale(PreSale ps, IEnumerable<PreSalesProduct> products)
         {
-            SelectedClient = new Client { Id = ps.IdCliente, Documento = ps.ClientDocument, Nombres = ps.ClientName };
-            ClientComboBox.Text = ps.ClientName;
-            
+            _suppressTableChange = true;
+            _activePreSaleId = ps.TableNumber.HasValue && ps.TableNumber.Value > 0 ? ps.Id : (ulong?)null;
+            SelectedClient = new Client { Id = ps.IdCliente, Documento = ps.ClientDocument ?? "", Nombres = ps.ClientName ?? "" };
+            ClientComboBox.Text = ps.ClientName ?? "";
+
+            if (ps.TableNumber.HasValue && ps.TableNumber.Value > 0 && ps.TableNumber.Value < TableComboBox.Items.Count)
+            {
+                TableComboBox.SelectedIndex = ps.TableNumber.Value;
+            }
+            else
+            {
+                TableComboBox.SelectedIndex = 0;
+            }
             CurrentSale.Clear();
-            foreach(var p in products)
+            foreach (var p in products)
             {
                 CurrentSale.Add(new SaleItemViewModel { IdProduct = p.IdProduct, ProductName = p.ProductName, Cantidad = p.Cantidad, Precio = (int)p.Precio });
             }
-            
+
+            _suppressTableChange = false;
             UpdateTotal();
+        }
+
+        private async System.Threading.Tasks.Task AutoSaveTableAsync()
+        {
+            int? tableNum = GetSelectedTableNumber();
+            if (!tableNum.HasValue) return;
+
+            try
+            {
+                var preSaleService = new PreSaleService();
+                if (!CurrentSale.Any())
+                {
+                    if (_activePreSaleId.HasValue)
+                    {
+                        await preSaleService.DeletePreSaleAsync(_activePreSaleId.Value);
+                        _activePreSaleId = null;
+                    }
+                    return;
+                }
+
+                decimal total = CurrentSale.Sum(i => i.Cantidad * i.Precio);
+                string descuento = string.IsNullOrWhiteSpace(DiscAmountBox.Text) ? "0" : DiscAmountBox.Text.Trim();
+                var ps = new PreSale
+                {
+                    IdCliente = SelectedClient?.Id ?? 1,
+                    TableNumber = tableNum,
+                    PrecioTotal = total.ToString("0"),
+                    Descuento = descuento,
+                    IdPago = 1,
+                    IdUsuario = (ulong)(AuthService.CurrentUser?.Id ?? 1),
+                    IdStore = 1
+                };
+                var prods = CurrentSale.Select(i => new PreSalesProduct { IdProduct = i.IdProduct, Cantidad = i.Cantidad, Precio = i.Precio }).ToList();
+
+                if (_activePreSaleId.HasValue)
+                {
+                    await preSaleService.UpdatePreSaleAsync(_activePreSaleId.Value, ps, prods);
+                }
+                else
+                {
+                    _activePreSaleId = await preSaleService.SavePreSaleAsync(ps, prods);
+                }
+            }
+            catch (Exception ex)
+            {
+                LoggerService.LogError("[SalesView] Error auto-guardando mesa", ex);
+            }
         }
 
         private async void BtnHold_Click(object sender, RoutedEventArgs e)
         {
             if (!CurrentSale.Any()) return;
-            if (SelectedClient == null) { MessageBox.Show("Seleccione un cliente para guardar en espera."); return; }
 
             try
             {
-                var ps = new PreSale { IdCliente = SelectedClient.Id, IdUsuario = 1, IdStore = 1 };
+                decimal total = CurrentSale.Sum(i => i.Cantidad * i.Precio);
+                int? tableNum = GetSelectedTableNumber();
+                string descuento = string.IsNullOrWhiteSpace(DiscAmountBox.Text) ? "0" : DiscAmountBox.Text.Trim();
+                var ps = new PreSale
+                {
+                    IdCliente = SelectedClient?.Id ?? 1,
+                    TableNumber = tableNum,
+                    PrecioTotal = total.ToString("0"),
+                    Descuento = descuento,
+                    IdPago = 1,
+                    IdUsuario = (ulong)(AuthService.CurrentUser?.Id ?? 1),
+                    IdStore = 1
+                };
                 var prods = CurrentSale.Select(i => new PreSalesProduct { IdProduct = i.IdProduct, Cantidad = i.Cantidad, Precio = i.Precio }).ToList();
-                
-                await new PreSaleService().SavePreSaleAsync(ps, prods);
-                MessageBox.Show("Venta guardada en espera.");
+                var preSaleService = new PreSaleService();
+
+                if (_activePreSaleId.HasValue)
+                {
+                    await preSaleService.UpdatePreSaleAsync(_activePreSaleId.Value, ps, prods);
+                    MessageBox.Show($"Mesa {tableNum} actualizada en espera.");
+                }
+                else
+                {
+                    await preSaleService.SavePreSaleAsync(ps, prods);
+                    MessageBox.Show(tableNum.HasValue ? $"Mesa {tableNum} guardada en espera." : "Venta guardada en espera.");
+                }
                 Reset();
             }
             catch (Exception ex)

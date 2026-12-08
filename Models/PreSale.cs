@@ -7,6 +7,9 @@ namespace ArcangelPos.Models
     {
         public ulong Id { get; set; }
         public ulong IdCliente { get; set; }
+        public int? TableNumber { get; set; }
+        public string TableDisplay => TableNumber.HasValue && TableNumber.Value > 0 ? $"Mesa {TableNumber.Value}" : "Para Llevar / Sin Mesa";
+        public string FormattedTotal => decimal.TryParse(PrecioTotal, out var t) ? $"$ {t:N0}" : $"$ {PrecioTotal}";
         public string PrecioTotal { get; set; }
         public string Descuento { get; set; }
         public ulong IdPago { get; set; }

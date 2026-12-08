@@ -23,7 +23,7 @@ namespace ArcangelPos.Services
             string sql = @"
                 SELECT ps.*, c.nombres as ClientName, c.documento as ClientDocument
                 FROM pre_sales ps
-                JOIN clients c ON ps.id_cliente = c.id
+                LEFT JOIN clients c ON ps.id_cliente = c.id
                 WHERE ps.id_store = @StoreId
                 ORDER BY ps.created_at DESC";
             return await connection.QueryAsync<PreSale>(sql, new { StoreId = storeId });
@@ -44,13 +44,14 @@ namespace ArcangelPos.Services
         {
             using var connection = _db.CreateConnection();
             connection.Open();
+            try { await connection.ExecuteAsync("ALTER TABLE pre_sales ADD COLUMN table_number INT NULL"); } catch { }
             using var transaction = connection.BeginTransaction();
 
             try
             {
                 string sqlSale = @"
-                    INSERT INTO pre_sales (id_cliente, precio_total, descuento, id_pago, id_usuario, id_store, created_at, updated_at) 
-                    VALUES (@IdCliente, @PrecioTotal, @Descuento, @IdPago, @IdUsuario, @IdStore, NOW(), NOW());
+                    INSERT INTO pre_sales (id_cliente, table_number, precio_total, descuento, id_pago, id_usuario, id_store, created_at, updated_at) 
+                    VALUES (@IdCliente, @TableNumber, @PrecioTotal, @Descuento, @IdPago, @IdUsuario, @IdStore, NOW(), NOW());
                     SELECT LAST_INSERT_ID();";
                 
                 ulong saleId = await connection.ExecuteScalarAsync<ulong>(sqlSale, sale, transaction);
@@ -84,10 +85,50 @@ namespace ArcangelPos.Services
             }
         }
 
+        public async Task<PreSale?> GetPreSaleByTableAsync(int tableNumber, int storeId)
+        {
+            using var connection = _db.CreateConnection();
+            try { await connection.ExecuteAsync("ALTER TABLE pre_sales ADD COLUMN table_number INT NULL"); } catch { }
+            return await connection.QueryFirstOrDefaultAsync<PreSale>(
+                "SELECT * FROM pre_sales WHERE table_number = @TableNumber AND id_store = @StoreId ORDER BY id DESC LIMIT 1",
+                new { TableNumber = tableNumber, StoreId = storeId });
+        }
+
+        public async Task<bool> UpdatePreSaleAsync(ulong saleId, PreSale sale, List<PreSalesProduct> products)
+        {
+            using var connection = _db.CreateConnection();
+            connection.Open();
+            using var transaction = connection.BeginTransaction();
+            try
+            {
+                await connection.ExecuteAsync(
+                    @"UPDATE pre_sales SET precio_total = @PrecioTotal, descuento = @Descuento, updated_at = NOW() WHERE id = @Id",
+                    new { sale.PrecioTotal, sale.Descuento, Id = saleId }, transaction);
+
+                await connection.ExecuteAsync("DELETE FROM pre_sales_products WHERE id_sale = @Id", new { Id = saleId }, transaction);
+
+                string sqlProd = "INSERT INTO pre_sales_products (id_sale, id_product, cantidad, precio, created_at, updated_at) VALUES (@IdSale, @IdProduct, @Cantidad, @Precio, NOW(), NOW())";
+                foreach (var p in products)
+                {
+                    p.IdSale = saleId;
+                    await connection.ExecuteAsync(sqlProd, p, transaction);
+                }
+
+                transaction.Commit();
+                return true;
+            }
+            catch
+            {
+                transaction.Rollback();
+                throw;
+            }
+        }
+
         public async Task<bool> DeletePreSaleAsync(ulong saleId)
         {
             using var connection = _db.CreateConnection();
             connection.Open();
+            try { await connection.ExecuteAsync("ALTER TABLE pre_sales ADD COLUMN table_number INT NULL"); } catch { }
             using var transaction = connection.BeginTransaction();
             try
             {
@@ -111,6 +152,7 @@ namespace ArcangelPos.Services
         {
             using var connection = _db.CreateConnection();
             connection.Open();
+            try { await connection.ExecuteAsync("ALTER TABLE pre_sales ADD COLUMN table_number INT NULL"); } catch { }
             using var transaction = connection.BeginTransaction();
             try
             {

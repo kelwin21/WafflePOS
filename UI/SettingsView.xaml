@@ -20,7 +20,7 @@
                         </Grid.ColumnDefinitions>
                         <StackPanel>
                             <TextBlock Text="F1: Ventas" Margin="0,2"/>
-                            <TextBlock Text="F2: Apartados" Margin="0,2"/>
+                            <TextBlock Text="F2: Apartados" Margin="0,2" Visibility="Collapsed"/>
                             <TextBlock Text="F3: Inventario" Margin="0,2"/>
                         </StackPanel>
                         <StackPanel Grid.Column="1">
@@ -95,8 +95,8 @@
 
                     <TextBlock Text="Inventario" FontWeight="Bold" Margin="0,15,0,10"/>
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
-                        <ToggleButton x:Name="TogAllowNegativeStock" Style="{StaticResource MaterialDesignSwitchToggleButton}" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                        <TextBlock Text="Permitir ventas sin stock" VerticalAlignment="Center" Opacity="0.8"/>
+                        <ToggleButton x:Name="TogAllowNegativeStock" Style="{StaticResource MaterialDesignSwitchToggleButton}" VerticalAlignment="Center" Margin="0,0,10,0" Visibility="Collapsed"/>
+                        <TextBlock Text="Permitir ventas sin stock" VerticalAlignment="Center" Opacity="0.8" Visibility="Collapsed"/>
                     </StackPanel>
 
                     <TextBlock Text="Sistema Windows" FontWeight="Bold" Margin="0,15,0,10"/>
@@ -127,8 +127,8 @@
                                     <TextBlock Text="Ventas" VerticalAlignment="Center" Opacity="0.85"/>
                                 </StackPanel>
                                 <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
-                                    <ToggleButton x:Name="TogEmailOnApartado" Style="{StaticResource MaterialDesignSwitchToggleButton}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                    <TextBlock Text="Apartados" VerticalAlignment="Center" Opacity="0.85"/>
+                                    <ToggleButton x:Name="TogEmailOnApartado" Style="{StaticResource MaterialDesignSwitchToggleButton}" VerticalAlignment="Center" Margin="0,0,8,0" Visibility="Collapsed"/>
+                                    <TextBlock Text="Apartados" VerticalAlignment="Center" Opacity="0.85" Visibility="Collapsed"/>
                                 </StackPanel>
                             </StackPanel>
                             <StackPanel Grid.Column="1">

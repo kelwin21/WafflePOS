@@ -13,7 +13,7 @@ namespace ArcangelPos.Services
         public string DbUser { get; set; } = "root";
         public string DbPassword { get; set; } = "";
         // Nombre de la base de datos (configurable por tienda)
-        public string DbName { get; set; } = "arcangelv2";
+        public string DbName { get; set; } = "pos_waffles";
         public string BusinessName { get; set; } = "";
         // Indica si el asistente de configuración inicial ya se completó
         public bool SetupCompleted { get; set; } = false;
@@ -23,6 +23,7 @@ namespace ArcangelPos.Services
         public string VoucherPassword { get; set; } = "1234";
         public int CierrePrintLimit { get; set; } = -1; // -1 for unlimited
         public bool AllowNegativeStock { get; set; } = true;
+        public int TableCount { get; set; } = 10;
         public bool AutoStartWithWindows { get; set; } = false;
 
         // Email / Notificaciones

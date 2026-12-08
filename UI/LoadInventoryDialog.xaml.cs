@@ -50,7 +50,7 @@ namespace ArcangelPos.UI
             {
                 if (ProductComboBox.SelectedItem != null)
                 {
-                    QtyBox.Focus();
+                    SalePriceBox.Focus();
                     ProductComboBox.IsDropDownOpen = false;
                 }
                 return;
@@ -72,12 +72,15 @@ namespace ArcangelPos.UI
             }
         }
 
-        // Cargar precio de venta automáticamente al seleccionar un producto existente
+        // Cargar precio de venta y categoría automáticamente al seleccionar un producto existente
         private void ProductComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (ProductComboBox.SelectedItem is Product p && !string.IsNullOrWhiteSpace(p.PriceSale))
+            if (ProductComboBox.SelectedItem is Product p)
             {
-                SalePriceBox.Text = p.PriceSale.Trim();
+                if (!string.IsNullOrWhiteSpace(p.PriceSale))
+                    SalePriceBox.Text = p.PriceSale.Trim();
+                if (!string.IsNullOrWhiteSpace(p.Category))
+                    CategoryComboBox.Text = p.Category;
             }
         }
 
@@ -159,32 +162,41 @@ namespace ArcangelPos.UI
                 productName = ProductComboBox.Text;
             }
 
+            string category = CategoryComboBox.Text?.Trim() ?? "";
+            if (string.IsNullOrWhiteSpace(category)) category = "Otros";
+
             if (!string.IsNullOrEmpty(productName) && 
-                int.TryParse(QtyBox.Text, NumberStyles.Any, CultureInfo.CurrentCulture, out int qty) &&
-                decimal.TryParse(BuyPriceBox.Text, NumberStyles.Any, CultureInfo.CurrentCulture, out decimal buy) &&
-                decimal.TryParse(SalePriceBox.Text, NumberStyles.Any, CultureInfo.CurrentCulture, out decimal sale) &&
-                ProviderComboBox.SelectedItem is Provider provider)
+                decimal.TryParse(SalePriceBox.Text, NumberStyles.Any, CultureInfo.CurrentCulture, out decimal sale))
             {
+                // Agregar categoría al ComboBox si es nueva
+                bool catExists = CategoryComboBox.Items.Cast<object>()
+                    .Any(i => string.Equals((i as ComboBoxItem)?.Content?.ToString() ?? i?.ToString(), category, StringComparison.OrdinalIgnoreCase));
+                if (!catExists)
+                {
+                    CategoryComboBox.Items.Add(new ComboBoxItem { Content = category });
+                }
+
+                int defaultProviderId = _allProviders.FirstOrDefault() is Provider prov ? (int)prov.Id : 1;
+
                 EntryItems.Add(new StockDetailModel {
                     IdProduct = productId,
-                    ProductName = productName,
-                    Quantity = qty,
-                    PriceBuy = buy,
+                    ProductName = productName.Trim(),
+                    Quantity = 999999,
+                    PriceBuy = 0,
                     PriceSale = sale,
-                    IdProvider = (int)provider.Id
+                    IdProvider = defaultProviderId,
+                    Category = category
                 });
 
                 // Limpiar campos
                 ProductComboBox.SelectedItem = null;
                 ProductComboBox.Text = "";
-                QtyBox.Clear();
-                BuyPriceBox.Clear();
                 SalePriceBox.Clear();
                 ProductComboBox.Focus();
             }
             else
             {
-                MessageBox.Show("Por favor complete todos los campos correctamente.");
+                MessageBox.Show("Por favor ingrese el Producto, Precio de Venta y Categoría.");
             }
         }
 

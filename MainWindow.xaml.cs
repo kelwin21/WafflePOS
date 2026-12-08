@@ -69,11 +69,11 @@ namespace ArcangelPos
             // Textos de botones
             foreach (var txt in new[]
             {
-                TxtBtnVender, TxtBtnVentasList, TxtBtnApartados,
+                TxtBtnVender, TxtBtnVentasList,
                 TxtBtnDevoluciones, TxtBtnVales, TxtBtnUsuarios, TxtBtnPreSales,
                 TxtBtnTiendas, TxtBtnMediosPago, TxtBtnBonos, TxtBtnRRSS, TxtBtnRoles,
-                TxtBtnInventario, TxtBtnClientes, TxtBtnEmpleados, TxtBtnStockReport,
-                TxtBtnComisiones, TxtBtnCierre, TxtBtnConfig, TxtBtnSalir
+                TxtBtnInventario, TxtBtnEmpleados, TxtBtnStockReport,
+                TxtBtnComisiones, TxtBtnCierre, TxtBtnSociosGanancias, TxtBtnConfig, TxtBtnSalir
             })
             {
                 if (txt != null) txt.Visibility = v;
@@ -144,9 +144,7 @@ namespace ArcangelPos
         private void SetupHotkeys()
         {
             Services.HotkeyManager.Register("Ventas", Key.F1, ModifierKeys.None, () => Ventas_Click(null, null));
-            Services.HotkeyManager.Register("Apartados", Key.F2, ModifierKeys.None, () => Apartados_Click(null, null));
             Services.HotkeyManager.Register("Inventario", Key.F3, ModifierKeys.None, () => Inventario_Click(null, null));
-            Services.HotkeyManager.Register("Clientes", Key.F4, ModifierKeys.None, () => Clientes_Click(null, null));
             Services.HotkeyManager.Register("Reportes", Key.F5, ModifierKeys.None, () => Reportes_Click(null, null));
         }
 
@@ -164,17 +162,16 @@ namespace ArcangelPos
             BtnBonos.Visibility = isAdmin ? Visibility.Visible : Visibility.Collapsed;
             BtnRRSS.Visibility = isAdmin ? Visibility.Visible : Visibility.Collapsed;
             BtnComisiones.Visibility = isAdmin ? Visibility.Visible : Visibility.Collapsed;
+            BtnSociosGanancias.Visibility = isAdmin ? Visibility.Visible : Visibility.Collapsed;
             BtnPreSales.Visibility = isAdmin ? Visibility.Visible : Visibility.Collapsed;
 
             // Módulos Operativos (Basados en permisos o visibles para todos los básicos)
             BtnInventario.Visibility = (isAdmin || AuthService.HasPermission("stock-list")) ? Visibility.Visible : Visibility.Collapsed;
-            BtnStockReport.Visibility = (isAdmin || AuthService.HasPermission("report-stock")) ? Visibility.Visible : Visibility.Collapsed;
+            BtnStockReport.Visibility = Visibility.Collapsed;
             
             // Los módulos básicos de ventas usualmente son visibles para todos los empleados
             BtnVender.Visibility = Visibility.Visible;
             BtnVentasList.Visibility = Visibility.Visible;
-            BtnApartados.Visibility = Visibility.Visible;
-            BtnClientes.Visibility = Visibility.Visible;
         }
 
         private void Ventas_Click(object sender, RoutedEventArgs e)
@@ -191,12 +188,6 @@ namespace ArcangelPos
             view.OpenHistory();
         }
 
-        private void Apartados_Click(object sender, RoutedEventArgs e)
-        {
-            MainContent.Children.Clear();
-            MainContent.Children.Add(new UI.ReservationsView());
-        }
-
         private void Devoluciones_Click(object sender, RoutedEventArgs e)
         {
             MainContent.Children.Clear();
@@ -209,11 +200,12 @@ namespace ArcangelPos
             MainContent.Children.Add(new UI.InventoryView());
         }
 
-        private void Clientes_Click(object sender, RoutedEventArgs e)
+        private void SociosGanancias_Click(object sender, RoutedEventArgs e)
         {
             MainContent.Children.Clear();
-            MainContent.Children.Add(new UI.ClientsView());
+            MainContent.Children.Add(new UI.PartnersProfitView());
         }
+
 
         private void Usuarios_Click(object sender, RoutedEventArgs e)
         {

@@ -10,6 +10,7 @@ namespace ArcangelPos.UI
     public partial class InventoryView : UserControl
     {
         private readonly ProductService _productService = new ProductService();
+        private System.Collections.Generic.List<Product> _allProducts = new();
 
         public InventoryView()
         {
@@ -28,23 +29,67 @@ namespace ArcangelPos.UI
         private async void LoadInventory()
         {
             var products = await _productService.GetAllProductsAsync(1);
-            InventoryGrid.ItemsSource = products;
+            _allProducts = System.Linq.Enumerable.ToList(products);
+            ApplyFilters();
         }
 
-        private async void SearchBox_KeyUp(object sender, KeyEventArgs e)
+        private void ApplyFilters()
         {
-            // Filtrar en tiempo real mientras se escribe
+            if (_allProducts == null || InventoryGrid == null) return;
+            System.Collections.Generic.IEnumerable<Product> filtered = _allProducts;
+
+            string search = SearchBox?.Text?.Trim() ?? "";
+            if (!string.IsNullOrEmpty(search))
+            {
+                filtered = System.Linq.Enumerable.Where(filtered, p =>
+                    (p.Name != null && p.Name.Contains(search, StringComparison.OrdinalIgnoreCase)) ||
+                    (p.Category != null && p.Category.Contains(search, StringComparison.OrdinalIgnoreCase)));
+            }
+
+            if (CategoryFilterCombo?.SelectedItem is ComboBoxItem catItem)
+            {
+                string cat = catItem.Content?.ToString() ?? "Todas";
+                if (cat != "Todas")
+                {
+                    filtered = System.Linq.Enumerable.Where(filtered, p =>
+                        string.Equals(p.Category, cat, StringComparison.OrdinalIgnoreCase));
+                }
+            }
+
+            if (LowStockOnlyCheck?.IsChecked == true)
+            {
+                filtered = System.Linq.Enumerable.Where(filtered, p => p.IsLowStock);
+            }
+
+            InventoryGrid.ItemsSource = System.Linq.Enumerable.ToList(filtered);
+        }
+
+        private void Filter_Changed(object sender, RoutedEventArgs e)
+        {
+            ApplyFilters();
+        }
+
+        private void Filter_Changed(object sender, SelectionChangedEventArgs e)
+        {
+            ApplyFilters();
+        }
+
+        private async void NewProduct_Click(object sender, RoutedEventArgs e)
+        {
+            var dlg = new ProductEditDialog(null);
+            if (dlg.ShowDialog() == true)
+            {
+                await _productService.CreateProductAsync(dlg.Product);
+                LoadInventory();
+            }
+        }
+
+        private void SearchBox_KeyUp(object sender, KeyEventArgs e)
+        {
             if (e.Key == Key.Up || e.Key == Key.Down || e.Key == Key.Left || e.Key == Key.Right || e.Key == Key.Tab)
                 return;
 
-            if (string.IsNullOrWhiteSpace(SearchBox.Text))
-            {
-                LoadInventory();
-                return;
-            }
-
-            var products = await _productService.SearchProductsAsync(SearchBox.Text, 1);
-            InventoryGrid.ItemsSource = products;
+            ApplyFilters();
         }
 
         private void Refresh_Click(object sender, RoutedEventArgs e)

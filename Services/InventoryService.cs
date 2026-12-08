@@ -62,16 +62,17 @@ namespace ArcangelPos.Services
                 {
                     ulong productId = item.IdProduct;
 
-                    // Si el producto no existe (Id == 0), crearlo
+                    // Si el producto no existe (Id == 0), crearlo con stock infinito y categoría
                     if (productId == 0)
                     {
                         string insertProdSql = @"
-                            INSERT INTO products (name, quantity, price_sale, id_store, created_at, updated_at)
-                            VALUES (@Name, 0, @Price, @StoreId, NOW(), NOW());
+                            INSERT INTO products (name, quantity, price_sale, category, min_stock, id_store, created_at, updated_at)
+                            VALUES (@Name, 999999, @Price, @Category, 0, @StoreId, NOW(), NOW());
                             SELECT LAST_INSERT_ID();";
                         productId = await connection.ExecuteScalarAsync<ulong>(insertProdSql, new { 
                             Name = item.ProductName, 
-                            Price = item.PriceSale.ToString(), 
+                            Price = item.PriceSale.ToString(),
+                            Category = string.IsNullOrWhiteSpace(item.Category) ? "Otros" : item.Category,
                             StoreId = storeId 
                         }, transaction);
                     }
@@ -92,15 +93,14 @@ namespace ArcangelPos.Services
                         Iva = 0
                     }, transaction);
 
-                    // 2. Actualizar producto (Lógica save_inventario)
+                    // 2. Actualizar producto (mantener stock infinito y actualizar precio/categoría)
                     string prodSql = @"
                         UPDATE products 
-                        SET quantity_old = quantity, 
-                            quantity = quantity + @Qty, 
-                            price_sale = @Price, 
+                        SET price_sale = @Price,
+                            category = COALESCE(@Category, category),
                             updated_at = NOW() 
                         WHERE id = @Id";
-                    await connection.ExecuteAsync(prodSql, new { Qty = item.Quantity, Price = item.PriceSale.ToString(), Id = productId }, transaction);
+                    await connection.ExecuteAsync(prodSql, new { Price = item.PriceSale.ToString(), Category = item.Category, Id = productId }, transaction);
                 }
 
                 // 3. Marcar stock como procesado
@@ -130,5 +130,6 @@ namespace ArcangelPos.Services
         public decimal PriceBuy { get; set; }
         public decimal PriceSale { get; set; }
         public int IdProvider { get; set; }
+        public string Category { get; set; } = "Otros";
     }
 }

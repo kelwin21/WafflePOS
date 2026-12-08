@@ -16,7 +16,7 @@ namespace ArcangelPos.Data
 
             var cfg = ConfigService.Current;
             string pwd = SecureStore.Unprotect(cfg.DbPassword);
-            string dbName = string.IsNullOrWhiteSpace(cfg.DbName) ? "arcangelv2" : cfg.DbName;
+            string dbName = string.IsNullOrWhiteSpace(cfg.DbName) ? "pos_waffles" : cfg.DbName;
             _connectionString = $"Server={cfg.DbIp};Port={cfg.DbPort};Database={dbName};Uid={cfg.DbUser};Pwd={pwd};SslMode=None;";
         }
 

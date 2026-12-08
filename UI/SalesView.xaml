@@ -25,8 +25,8 @@
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="20"/>
-                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
                             <ColumnDefinition Width="Auto"/>
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
@@ -42,7 +42,7 @@
                                       DisplayMemberPath="Name"/>
                         </StackPanel>
 
-                        <StackPanel Grid.Column="2">
+                        <StackPanel Grid.Column="2" Visibility="Collapsed">
                             <TextBlock Text="CLIENTE" FontSize="11" Opacity="0.6" FontWeight="Bold"/>
                             <ComboBox x:Name="ClientComboBox" IsEditable="True" Margin="0,5,0,0"
                                       IsTextSearchEnabled="False"
@@ -52,7 +52,7 @@
                         </StackPanel>
 
                         <Button Grid.Column="3" Style="{StaticResource MaterialDesignIconButton}" 
-                                Margin="10,15,0,0" Click="AddClient_Click" ToolTip="Nuevo Cliente">
+                                Margin="10,15,0,0" Click="AddClient_Click" ToolTip="Nuevo Cliente" Visibility="Collapsed">
                             <materialDesign:PackIcon Kind="AccountPlus" />
                         </Button>
                         <StackPanel x:Name="ReservationInfoPanel" Grid.Column="4" Margin="20,0,0,0" Visibility="Collapsed" VerticalAlignment="Center">
@@ -115,8 +115,21 @@
                             </Grid>
                         </StackPanel>
 
-                        <!-- Seller Selection -->
+                        <!-- Seller & Table Selection -->
                         <StackPanel Grid.Row="2" Margin="0,0,0,15">
+                            <TextBlock Text="Mesa" FontSize="12" Opacity="0.7" Margin="0,0,0,5"/>
+                            <Grid Margin="0,0,0,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <ComboBox x:Name="TableComboBox" Grid.Column="0" materialDesign:HintAssist.Hint="Seleccione Mesa" SelectionChanged="TableComboBox_SelectionChanged"/>
+                                <Button x:Name="BtnConfigTables" Grid.Column="1" Style="{StaticResource MaterialDesignIconButton}"
+                                        Width="32" Height="32" Margin="6,0,0,0" ToolTip="Configurar cantidad de mesas"
+                                        Click="ConfigTables_Click">
+                                    <materialDesign:PackIcon Kind="Cog" Width="18" Height="18"/>
+                                </Button>
+                            </Grid>
                             <TextBlock Text="Vendedor" FontSize="12" Opacity="0.7" Margin="0,0,0,5"/>
                             <ComboBox x:Name="VendedorComboBox" materialDesign:HintAssist.Hint="Seleccione Vendedor" DisplayMemberPath="Nombre"/>
                         </StackPanel>
@@ -187,7 +200,7 @@
 
                         <!-- Observations -->
                         <StackPanel Grid.Row="6" Margin="0,5,0,10">
-                            <TextBox x:Name="ObservacionesBox" materialDesign:HintAssist.Hint="Observaciones" 
+                            <TextBox x:Name="ObservacionesBox" materialDesign:HintAssist.Hint="Observaciones" Visibility="Collapsed" 
                                      AcceptsReturn="True" Height="50" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
                                      Style="{StaticResource MaterialDesignOutlinedTextBox}"/>
                         </StackPanel>
@@ -216,15 +229,15 @@
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
-                        <UniformGrid Columns="3">
-                            <Button x:Name="BtnFinish" Content="PROCESAR VENTA" Height="50" Margin="5,0" Click="ProcessSale_Click"
+                        <UniformGrid Columns="1">
+                            <Button x:Name="BtnFinish" Content="PROCESAR VENTA" Height="50" Margin="0" Click="ProcessSale_Click"
                                     Style="{StaticResource MaterialDesignRaisedButton}"/>
                             <Button x:Name="BtnHold" Content="GUARDAR EN ESPERA" Height="50" Margin="5,0" Click="BtnHold_Click"
-                                    Style="{StaticResource MaterialDesignOutlinedButton}"/>
-                            <Button x:Name="BtnReserve" Content="APARTAR PRODUCTOS" Height="50" Margin="5,0" Click="ProcessReserve_Click"
+                                    Style="{StaticResource MaterialDesignOutlinedButton}" Visibility="Collapsed"/>
+                            <Button x:Name="BtnReserve" Content="APARTAR PRODUCTOS" Height="50" Margin="5,0" Click="ProcessReserve_Click" Visibility="Collapsed"
                                     Style="{StaticResource MaterialDesignOutlinedButton}" IsEnabled="False"/>
                         </UniformGrid>
-                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0">
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0" Visibility="Collapsed">
                             <TextBlock Text="DÍAS" FontSize="10" HorizontalAlignment="Center"/>
                             <TextBox x:Name="ReservationDaysBox" Text="30" Width="40" HorizontalContentAlignment="Center"
                                      materialDesign:HintAssist.Hint="Días" PreviewTextInput="NumberValidationTextBox"/>

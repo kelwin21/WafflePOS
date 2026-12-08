@@ -10,10 +10,34 @@ namespace ArcangelPos.Services
     public class ProductService
     {
         private readonly DatabaseConnection _db;
+        private static bool _columnsEnsured = false;
 
         public ProductService()
         {
             _db = new DatabaseConnection();
+            EnsureColumns();
+        }
+
+        private void EnsureColumns()
+        {
+            if (_columnsEnsured) return;
+            try
+            {
+                using var connection = _db.CreateConnection();
+                connection.Open();
+                var alters = new[]
+                {
+                    "ALTER TABLE products ADD COLUMN category VARCHAR(60) NULL",
+                    "ALTER TABLE products ADD COLUMN cost_price DECIMAL(12,2) NOT NULL DEFAULT 0",
+                    "ALTER TABLE products ADD COLUMN min_stock INT NOT NULL DEFAULT 5"
+                };
+                foreach (var sql in alters)
+                {
+                    try { connection.Execute(sql); } catch { /* La columna ya existe */ }
+                }
+                _columnsEnsured = true;
+            }
+            catch { }
         }
 
         public async Task<IEnumerable<Product>> GetAllProductsAsync(int storeId)
@@ -53,8 +77,8 @@ namespace ArcangelPos.Services
         {
             using var connection = _db.CreateConnection();
             string sql = @"
-                INSERT INTO products (name, quantity, price_sale, id_store, created_at, updated_at)
-                VALUES (@Name, @Quantity, @PriceSale, @IdStore, NOW(), NOW());
+                INSERT INTO products (name, quantity, price_sale, category, cost_price, min_stock, id_store, created_at, updated_at)
+                VALUES (@Name, @Quantity, @PriceSale, @Category, @CostPrice, @MinStock, @IdStore, NOW(), NOW());
                 SELECT LAST_INSERT_ID();";
             return await connection.ExecuteScalarAsync<ulong>(sql, p);
         }
@@ -62,8 +86,8 @@ namespace ArcangelPos.Services
         public async Task<bool> UpdateProductAsync(Product p)
         {
             using var connection = _db.CreateConnection();
-            string sql = "UPDATE products SET name = @Name, price_sale = @PriceSale, updated_at = NOW() WHERE id = @Id";
-            int rows = await connection.ExecuteAsync(sql, new { Name = p.Name, PriceSale = p.PriceSale, Id = p.Id });
+            string sql = "UPDATE products SET name = @Name, price_sale = @PriceSale, category = @Category, cost_price = @CostPrice, min_stock = @MinStock, updated_at = NOW() WHERE id = @Id";
+            int rows = await connection.ExecuteAsync(sql, new { p.Name, p.PriceSale, p.Category, p.CostPrice, p.MinStock, p.Id });
             return rows > 0;
         }
     }
