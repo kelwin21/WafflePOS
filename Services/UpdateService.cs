@@ -19,7 +19,7 @@ namespace ArcangelPos.Services
 
     public static class UpdateService
     {
-        private const string GITHUB_RELEASES_URL = "https://api.github.com/repos/kelwin21/ArcangelPos/releases/latest";
+        private const string GITHUB_RELEASES_URL = "https://api.github.com/repos/kelwin21/WafflePOS/releases/latest";
 
         public static Version GetCurrentVersion()
         {
